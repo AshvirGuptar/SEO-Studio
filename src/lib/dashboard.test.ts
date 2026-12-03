@@ -18,7 +18,7 @@ describe("projectToolLinks", () => {
   it("passes the project and site address to each tool", () => {
     const l = projectToolLinks({ id: "p1", domain: "example-pc.com" });
     expect(l.audit).toBe("/audit?project=p1&url=https%3A%2F%2Fexample-pc.com%2F");
-    expect(l.geo).toBe("/geo-optimization?project=p1");
+    expect(l.geo).toBe("/geo-optimization?project=p1&url=https%3A%2F%2Fexample-pc.com%2F");
     expect(l.visibility).toBe("/ai-visibility?project=p1");
     expect(l.project).toBe("/projects/p1");
   });
@@ -39,7 +39,7 @@ describe("nextAction", () => {
     expect(act({ lastAuditAt: daysAgo(DASHBOARD_LIMITS.staleAuditDays + 1) }).label).toBe("Re-audit the site");
   });
   it("sends a low GEO score to GEO Optimization", () => {
-    expect(act({ geoScore: 55 })).toMatchObject({ label: "Fix GEO with GEO Optimization", href: "/geo-optimization?project=p1" });
+    expect(act({ geoScore: 55 })).toMatchObject({ label: "Fix GEO with GEO Optimization", href: "/geo-optimization?project=p1&url=https%3A%2F%2Fexample-pc.com%2F" });
   });
   it("fixes whichever score is lower when both are low", () => {
     expect(act({ geoScore: 60, seoScore: 40 }).label).toBe("Fix top SEO issues");

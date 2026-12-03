@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckList } from "@/components/CheckList";
 import { ScoreRing } from "@/components/ScoreRing";
 import { Crown } from "@/components/Crown";
@@ -16,12 +16,14 @@ import { AiUnavailable, callGeoAi, CopyButton, EXAMPLE_DRAFT, FactBadge, ScoreBa
  * question headings, short direct answers). The result is re-scored and fact-checked, and shown as a
  * side-by-side diff to accept or reject.
  */
-export function AnswerFirstPanel({ ai, keyword, setKeyword, draft, setDraft }: {
+export function AnswerFirstPanel({ ai, keyword, setKeyword, draft, setDraft, autoRun = 0 }: {
   ai: AiAccess;
   keyword: string;
   setKeyword: (v: string) => void;
   draft: string;
   setDraft: (v: string) => void;
+  /** Bumped by Quick optimize to start the AI rewrite once the imported draft is in place. */
+  autoRun?: number;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +49,16 @@ export function AnswerFirstPanel({ ai, keyword, setKeyword, draft, setDraft }: {
       setBusy(false);
     }
   }
+
+  // Quick optimize: run once per bump, after the new draft has rendered.
+  const lastAuto = useRef(0);
+  useEffect(() => {
+    if (autoRun > lastAuto.current && ai === "ready" && draft.trim()) {
+      lastAuto.current = autoRun;
+      void rewrite();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when Quick optimize asks
+  }, [autoRun, draft]);
 
   function accept() {
     if (!run) return;

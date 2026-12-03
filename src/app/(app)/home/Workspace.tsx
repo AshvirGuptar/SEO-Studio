@@ -19,7 +19,7 @@ export async function Workspace({ fallback }: { fallback: React.ReactNode }) {
   const ws = await getWorkspace(viewer);
 
   return (
-    <section aria-labelledby="workspace-title" className="rise">
+    <section aria-labelledby="workspace-title" className="rise" data-tour="workspace">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 id="workspace-title" className="text-2xl font-semibold tracking-tight">Your workspace</h1>

@@ -45,7 +45,7 @@ export function publicToolsEnabled(env: Record<string, string | undefined> = pro
 }
 
 /** Pages and APIs that become public when PUBLIC_TOOLS is on. Everything else stays behind sign-in. */
-export const PUBLIC_TOOL_PATHS = ["/", "/analyzer", "/content", "/urls", "/audit", "/keywords", "/guide", "/api/analyze", "/api/audit"];
+export const PUBLIC_TOOL_PATHS = ["/", "/analyzer", "/content", "/urls", "/audit", "/keywords", "/guide", "/api/analyze", "/api/audit", "/api/geo/import"];
 
 /**
  * Premium (Claude API) tool pages, kept in sync with `premium: true` in components/nav.ts (a test checks).

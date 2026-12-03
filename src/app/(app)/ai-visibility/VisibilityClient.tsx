@@ -254,7 +254,7 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
 
           {/* ---------- setup ---------- */}
           {!(setupOpen ?? (!data.setup || runs.length === 0 || !saved)) ? (
-            <section className="card flex flex-wrap items-center justify-between gap-3">
+            <section className="card flex flex-wrap items-center justify-between gap-3" data-tour="visibility-setup">
               <div className="min-w-0 text-sm">
                 <h2 className="font-medium">Questions and brands</h2>
                 <p className="mt-1 text-muted">
@@ -265,7 +265,7 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
               <button type="button" className="btn-ghost" onClick={() => setSetupOpen(true)}>Edit setup</button>
             </section>
           ) : (
-          <section className="card space-y-4">
+          <section className="card space-y-4" data-tour="visibility-setup">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-medium">Questions and brands</h2>
               <div className="flex flex-wrap gap-2">

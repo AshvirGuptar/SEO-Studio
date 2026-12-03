@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Sidebar } from "@/components/Sidebar";
 import { SessionProvider, type SessionUser } from "@/components/session";
 import { AccessGate } from "@/components/AccessGate";
+import { Tour } from "@/components/Tour";
 import { getCurrentUser, isAuthEnabled } from "@/lib/auth/server";
 import { dataEnabled, openModeEnabled, publicToolsEnabled } from "@/lib/auth/enabled";
 import { openModeUser } from "@/lib/auth/open-mode";
@@ -63,5 +64,5 @@ async function Gate({ authEnabled, children }: { authEnabled: boolean; children:
   // The proxy only checks that a session cookie exists. If that session was revoked (password reset,
   // expired), send the visitor to sign in instead of showing a half-signed-out app.
   if (authEnabled && !user && !publicToolsEnabled()) redirect("/sign-in");
-  return <SessionProvider value={{ authEnabled, user }}>{children}</SessionProvider>;
+  return <SessionProvider value={{ authEnabled, user }}>{children}<Tour /></SessionProvider>;
 }

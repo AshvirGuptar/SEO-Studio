@@ -50,7 +50,7 @@ export function AnalyzerClient() {
 
   return (
     <div className="mt-6 space-y-6">
-      <form onSubmit={run} className="card space-y-4">
+      <form onSubmit={run} className="card space-y-4" data-tour="analyzer-form">
         <div className="flex gap-2">
           {(["url", "html"] as const).map((m) => (
             <button type="button" key={m} onClick={() => setMode(m)}

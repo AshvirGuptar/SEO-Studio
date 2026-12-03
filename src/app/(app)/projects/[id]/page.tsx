@@ -10,6 +10,7 @@ import { SetupNotice } from "@/components/SetupNotice";
 import { Time } from "@/components/Time";
 import { paginate } from "@/lib/pagination";
 import { ProjectActions } from "./ProjectActions";
+import { QuickReport } from "../QuickReport";
 import { DeleteAuditButton } from "./DeleteAuditButton";
 
 export const metadata: Metadata = { title: "Project" };
@@ -51,6 +52,8 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
           </div>
         </div>
       </div>
+
+      {editor && <QuickReport project={{ id: project.id, name: project.name, domain: project.domain }} />}
 
       {audits.length === 0 && (
         <div className="card text-sm text-muted">

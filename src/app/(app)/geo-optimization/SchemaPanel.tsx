@@ -9,6 +9,7 @@ import {
   type ArticleInput, type OrganizationInput, type ProductInput,
 } from "@/lib/seo/schema";
 import { CodeBlock, CopyButton, DownloadButton } from "./ui";
+import type { PageDraft } from "@/lib/seo/html-to-draft";
 
 type Kind = "Product" | "Organization" | "Article";
 
@@ -19,11 +20,21 @@ const EMPTY_ARTICLE: ArticleInput = { type: "Article", headline: "", description
 const label = (s: string) => s.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/ Condition$/, "");
 
 /** Product, Organization (with sameAs) and Article JSON-LD from a form, validated before export. */
-export function SchemaPanel() {
-  const [kind, setKind] = useState<Kind>("Product");
-  const [product, setProduct] = useState(EMPTY_PRODUCT);
-  const [org, setOrg] = useState(EMPTY_ORG);
-  const [article, setArticle] = useState(EMPTY_ARTICLE);
+/** `seed`: facts from Quick optimize's imported page (the parent remounts the panel with a new key). */
+export function SchemaPanel({ seed }: { seed?: PageDraft | null }) {
+  const [kind, setKind] = useState<Kind>(seed ? (seed.product ? "Product" : seed.author || seed.datePublished ? "Article" : "Organization") : "Product");
+  const [product, setProduct] = useState<ProductInput>(() => seed ? {
+    ...EMPTY_PRODUCT, name: seed.product?.name || seed.keyword, description: seed.description, url: seed.url, image: seed.image,
+    brand: seed.product?.brand || seed.siteName, sku: seed.product?.sku ?? "", price: seed.product?.price ?? "",
+    currency: seed.product?.currency || "USD",
+  } : EMPTY_PRODUCT);
+  const [org, setOrg] = useState<OrganizationInput>(() => seed ? {
+    ...EMPTY_ORG, name: seed.siteName, url: seed.url ? new URL(seed.url).origin : "", description: "",
+  } : EMPTY_ORG);
+  const [article, setArticle] = useState<ArticleInput>(() => seed ? {
+    ...EMPTY_ARTICLE, headline: seed.keyword || seed.title, description: seed.description, url: seed.url, image: seed.image,
+    authorName: seed.author, publisher: seed.siteName, datePublished: seed.datePublished.slice(0, 10),
+  } : EMPTY_ARTICLE);
 
   const data = useMemo(() => (kind === "Product" ? buildProduct(product) : kind === "Organization" ? buildOrganization(org) : buildArticle(article)), [kind, product, org, article]);
   const checks = useMemo(() => validateJsonLd(data), [data]);

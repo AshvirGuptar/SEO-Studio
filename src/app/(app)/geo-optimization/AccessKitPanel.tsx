@@ -7,21 +7,24 @@ import { AI_CRAWLERS } from "@/lib/seo/geo";
 import { buildAiRobots, buildLlmsTxt, defaultPolicy, parsePageList, verifyAiRobots, type CrawlerPolicy } from "@/lib/seo/ai-access";
 import { CodeBlock, CopyButton, DownloadButton } from "./ui";
 
-/** AI access kit: robots.txt rules for AI crawlers (search vs training) and an llms.txt generator. */
-export function AccessKitPanel() {
+/**
+ * AI access kit: robots.txt rules for AI crawlers (search vs training) and an llms.txt generator.
+ * `seedUrl`: the site from Quick optimize, ready for "Load from site" (the parent remounts with a new key).
+ */
+export function AccessKitPanel({ seedUrl = "" }: { seedUrl?: string }) {
   return (
     <div className="space-y-8">
-      <RobotsBuilder />
+      <RobotsBuilder seedUrl={seedUrl} />
       <LlmsBuilder />
     </div>
   );
 }
 
-function RobotsBuilder() {
+function RobotsBuilder({ seedUrl }: { seedUrl: string }) {
   const [policy, setPolicy] = useState<CrawlerPolicy>(() => defaultPolicy(false));
   const [existing, setExisting] = useState("");
   const [sitemap, setSitemap] = useState("");
-  const [site, setSite] = useState("");
+  const [site, setSite] = useState(seedUrl ? new URL(seedUrl).origin : "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

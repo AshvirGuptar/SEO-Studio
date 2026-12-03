@@ -8,6 +8,7 @@ import { scoreColor } from "@/components/ScoreRing";
 import { PremiumGate } from "@/components/PremiumGate";
 import { Time } from "@/components/Time";
 import { NewProjectForm } from "./NewProjectForm";
+import { QuickReport } from "./QuickReport";
 
 export const metadata: Metadata = { title: "Projects" };
 
@@ -27,16 +28,17 @@ async function ProjectList({ viewer }: { viewer: CurrentUser }) {
   const editor = canEdit(viewer.role);
   return (
     <div className="space-y-6">
+      {editor && <QuickReport />}
       {editor && <NewProjectForm />}
       {projects.length === 0 && !editor ? (
-        <div className="card text-sm text-muted">No projects have been shared with you yet. Ask the team that invited you.</div>
+        <div className="card text-sm text-muted" data-tour="projects-list">No projects have been shared with you yet. Ask the team that invited you.</div>
       ) : projects.length === 0 ? (
-        <div className="card text-sm text-muted">
+        <div className="card text-sm text-muted" data-tour="projects-list">
           No projects yet. Create one above, or run the <Link href="/analyzer" className="text-accent underline underline-offset-2 hover:text-accent-hover">Page Analyzer</Link> or{" "}
           <Link href="/audit" className="text-accent underline underline-offset-2 hover:text-accent-hover">Site Audit</Link> and click <b className="text-foreground">Save to project</b>.
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" data-tour="projects-list">
           {projects.map((p) => (
             <Link key={p.id} href={`/projects/${p.id}`} className="card group transition hover:-translate-y-0.5 hover:border-accent/50">
               <div className="flex items-start justify-between gap-3">
