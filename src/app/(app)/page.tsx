@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { Workspace } from "./home/Workspace";
 import { TOOLS, toolStatus } from "@/components/nav";
 import { Crown, PremiumBadge } from "@/components/Crown";
 import { dataEnabled } from "@/lib/auth/enabled";
@@ -10,7 +12,10 @@ export default function Home() {
   const hasData = dataEnabled();
   return (
     <div className="space-y-20 pb-10">
-      <Hero />
+      {/* Signed-in (or open mode): the project workspace. Everyone else: the hero, as before. */}
+      <Suspense fallback={<Hero />}>
+        <Workspace fallback={<Hero />} />
+      </Suspense>
 
       <section>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">

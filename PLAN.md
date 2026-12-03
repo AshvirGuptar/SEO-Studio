@@ -235,11 +235,13 @@ brand, and reorganize the UI around a client's work. The app should be demo-read
   - [ ] Re-audits show the before/after change with the "what changed" view.
   - [ ] An in-app feedback button plus short interviews.
   - [ ] A prioritized fix list, with the top items fixed this week.
-- [ ] **Card-based dashboard:**
-  - [ ] Home becomes a workspace: project cards with SEO/GEO/AI-visibility tiles, recent audits,
-        and the next recommended action.
-  - [ ] Tools open from cards in a project context.
-  - [ ] Device sweep and accessibility pass afterwards.
+- [~] **Card-based dashboard** (2026-12-03):
+  - [x] Home becomes a workspace: project cards with SEO/GEO/AI-visibility tiles, recent audits,
+        and the next recommended action. Signed-out visitors still get the public home page.
+  - [x] Tools open from cards in a project context: Site Audit and Page Analyzer get the site's
+        address, Save to project picks that project, AI Visibility opens on it.
+  - [~] Device sweep and accessibility pass afterwards: the home page was checked by hand at 375px
+        (no overflow, every control ≥32px); the full `scripts/e2e/mobile.cjs` sweep is still to run.
 - [ ] **Guide + guided demo:**
   - [ ] An interactive walkthrough on a sample project (the "Example PC" store): audit → fix with
         GEO Optimization → re-score → visibility check.

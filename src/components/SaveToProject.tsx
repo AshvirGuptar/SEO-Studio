@@ -34,7 +34,10 @@ export function SaveToProject({ payload, suggestedName }: { payload: SavePayload
       .then((r) => r.json())
       .then((list: ProjectOption[]) => {
         setProjects(list);
-        const match = list.find((p) => p.domain && host && host.replace(/^www\./, "") === p.domain.replace(/^www\./, ""));
+        // Opened from a workspace card (?project=…): save there. Otherwise match the page's domain.
+        const fromCard = new URLSearchParams(window.location.search).get("project");
+        const match = list.find((p) => p.id === fromCard)
+          ?? list.find((p) => p.domain && host && host.replace(/^www\./, "") === p.domain.replace(/^www\./, ""));
         setProjectId(match?.id ?? list[0]?.id ?? "new");
         setNewName(suggestedName ?? host);
       })

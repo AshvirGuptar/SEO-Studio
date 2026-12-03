@@ -6,6 +6,7 @@ import { CheckList } from "@/components/CheckList";
 import { ScoreRing } from "@/components/ScoreRing";
 import { SerpPreview } from "@/components/SerpPreview";
 import { SaveToProject } from "@/components/SaveToProject";
+import { usePrefillUrl } from "@/components/usePrefillUrl";
 import { CrawlerTable } from "@/components/CrawlerTable";
 import { DownloadReportButton, StartOverButton, fileSlug } from "@/components/ResultActions";
 
@@ -20,6 +21,7 @@ export function AnalyzerClient() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<Report | null>(null);
+  usePrefillUrl((u) => { setMode("url"); setUrl(u); }, !loading && !report);
 
   function startOver() {
     setUrl("");
