@@ -20,15 +20,15 @@ row to the Development log at the bottom of `CLAUDE.md` at the end of every sess
 | --- | --- | --- | --- | --- |
 | Week 1 | Nov 4 – Nov 15 | 6 | Scaffold + rule-based tools (done, see below) | Nov 9 office hours |
 | Week 2 | Nov 16 – 22 | 7 | Accounts, data & the AI foundation (mostly done; carry-overs in Week 3) | Nov 16 office hours |
-| **Week 3 (now)** | Nov 23 – 29 | 8 | Carry-overs from Week 2, then AI-powered tools: GEO Optimization + AI rewrite | Nov 23 office hours |
-| **Week 4** | Nov 30 – Dec 6 | 9 | AI Visibility, client pilot, card-based dashboard, guided demo | Nov 30 office hours |
+| Week 3 | Nov 23 – 29 | 8 | Carry-overs from Week 2, then AI-powered tools: GEO Optimization + AI rewrite (done) | Nov 23 office hours |
+| **Week 4 (now)** | Nov 30 – Dec 6 | 9 | AI Visibility, client pilot, card-based dashboard, guided demo | Nov 30 office hours |
 | **Week 5** | Dec 7 – 13 | 10 | **Show & tell (Dec 7)**, launch v1.0, handoff, portfolio | Dec 7 final show |
 
 Week 3 includes Thanksgiving (Thu Nov 26), so it's planned at about 60% capacity.
 
 ---
 
-## Progress at a glance (updated Nov 25)
+## Progress at a glance (updated Dec 3)
 
 The work didn't land in the planned order, so this is the honest picture at the start of Week 3:
 
@@ -43,12 +43,13 @@ The work didn't land in the planned order, so this is the honest picture at the 
 | Client role, abuse controls on tool APIs, tool registry | Week 2 | **Done** (Nov 25) |
 | AI rewrite (Content Optimizer) | Week 3 | **Done** (Nov 25), tested against a fake Claude server; first real use on the live site still to do |
 | GEO Optimization | Week 3 | **Done** (Nov 25): rewrite, FAQ, schema builder, AI access kit; tested against a fake Claude server, first real use on the live site still to do |
-| Client pilot, card-based dashboard, guided demo | Week 4 | Guided demo and "How we measure" **done** (Dec 3); pilot, dashboard, case study and demo video not started |
+| Card-based dashboard, guided demo | Week 4 | **Done** (Dec 3): project workspace on the home page, guided demo, "How we measure"; device sweep passed |
+| Client pilot + case study | Week 4 | Not started: needs real pilot users (the client role is ready for them) |
 
-**What this changes:** everything for Weeks 2–3 is built, so Weeks 4–5 can
-focus on the pilot, dashboard, demo and show. Still to do by people, not code: one real AI Visibility
-run, the first real evaluation run (needs a teammate's OK to spend about $1–3), and recruiting pilot
-users.
+**What this changes:** every planned tool is built and live, so what's left is mostly done by people,
+not code: first real runs of the AI features on the live site (AI Visibility, AI Rewrite, GEO
+Optimization), the first real evaluation run (needs a teammate's OK to spend about $1–3), a pilot
+with real users, and show prep. A demo video is no longer needed.
 
 ---
 
@@ -235,11 +236,15 @@ brand, and reorganize the UI around a client's work. The app should be demo-read
   - [ ] Re-audits show the before/after change with the "what changed" view.
   - [ ] An in-app feedback button plus short interviews.
   - [ ] A prioritized fix list, with the top items fixed this week.
-- [ ] **Card-based dashboard:**
-  - [ ] Home becomes a workspace: project cards with SEO/GEO/AI-visibility tiles, recent audits,
-        and the next recommended action.
-  - [ ] Tools open from cards in a project context.
-  - [ ] Device sweep and accessibility pass afterwards.
+- [x] **Card-based dashboard** (Dec 3):
+  - [x] Home becomes a workspace: project cards with SEO/GEO/AI-visibility tiles, recent audits,
+        and the next recommended action (signed-out visitors still see the public home page;
+        clients see only their projects).
+  - [x] Tools open from cards in a project context (`?project=&url=` pre-fills the tool and the
+        Save to project choice).
+  - [~] Device sweep and accessibility pass afterwards. Device sweep done Dec 3: 16 pages on iPhone
+        SE, Pixel 7 and iPad mini with no sideways scrolling. An accessibility pass (keyboard,
+        screen reader labels, contrast) is still to do.
 - [~] **Guide + guided demo** (walkthrough and "How we measure" done Dec 3; the case study waits on pilot data):
   - [x] An interactive walkthrough on a sample project (the "Example PC" store): audit → fix with
         GEO Optimization → re-score → visibility check. `/guide/demo`, works signed out; scores come
@@ -248,9 +253,8 @@ brand, and reorganize the UI around a client's work. The app should be demo-read
         *why* a fix should help. `/guide/how-we-measure`, generated from `src/lib/seo/methodology.ts`
         (a test keeps it in sync with the engine's check ids and weights).
   - [ ] A case study with anonymized pilot before/after results.
-- [ ] **Short demo video** for the portfolio card (a backup if the live demo misbehaves).
 
-**Monday Nov 30 checkpoint:** AI Visibility on a pilot brand; first pilot feedback; dashboard mockup.
+**Monday Nov 30 checkpoint:** AI Visibility on a pilot brand; first pilot feedback; dashboard (done).
 **Done when:** at least two pilot sites show measurable on-page score improvements; AI Visibility runs
 on a schedule within budget; the dashboard and demo walkthrough are live.
 
@@ -269,8 +273,9 @@ documented v1.0.
   not just working code.
 
 **Deliverables**
-- [ ] **Dec 7 show & tell:** a live demo (with demo mode or a prepared account, plus the video as
-      backup); what worked, what didn't, and what we learned building with AI agents.
+- [ ] **Dec 7 show & tell:** a live demo (the guided demo at `/guide/demo` works signed out and never
+      calls the AI, so it's the safe fallback; plus a prepared account); what worked, what didn't, and
+      what we learned building with AI agents.
 - [ ] **v1.0 release:** fixes from show feedback, a final security review (auth guards, rate
       limits, secrets), production smoke test, and a tagged release.
 - [ ] **Handoff docs:** README (setup, sign-in, adding a tool via the registry), an admin guide
@@ -296,7 +301,7 @@ portfolio is submitted.
 | AI Visibility tracker | 4 | 18–22 | New measurement design, citation parsing, scheduling, budget |
 | Client pilot + feedback fixes | 3–5 | 16–20 | Real people's schedules; re-audits after changes |
 | Card-based dashboard + mobile/accessibility | 4 | 12–16 | Touches every page; full device sweep afterwards |
-| Guide, guided demo, "How we measure", case study, video | 4–5 | 10–14 | Has to explain and *prove* the value to non-experts |
+| Guide, guided demo, "How we measure", case study | 4–5 | 10–14 | Has to explain and *prove* the value to non-experts |
 | Tool registry ("space for more tools") | 2 | 4–6 | Makes every future tool cheap to add |
 | Launch, security review, docs, show prep, portfolio | 5 | 10–12 | The polish that makes it hand-off-able |
 | **Total** | | **≈ 130–170 h** | About 26–34 h/week for 2 people, or a full load solo |
@@ -328,7 +333,7 @@ Each works on their own branch, merges through PRs with CI, and adds a Developme
 | SEO/AI results lag behind changes | Measure on-page score changes immediately; treat citation and ranking changes as longer-term evidence and say so honestly |
 | Sign-in setup is blocked by an outside service | Happened with Google OAuth (needed a verified domain); we switched to UW email accounts the same day. Free tools never need sign-in |
 | UW email addresses aren't verified, so anyone who types one can sign up | Deliberately simple for now: AI spending has per-person daily and monthly caps, admins can disable accounts, and email verification at sign-up is in the backlog now that the app can send email |
-| Live demo fails on Dec 7 | Recorded demo video, demo mode, prepared demo account |
+| Live demo fails on Dec 7 | The guided demo (`/guide/demo`) runs without AI or an account; prepared demo account; free tools need no sign-in |
 | Scope creep | Backlog below; anything not in Weeks 2–5 waits until after v1.0 |
 
 ---
