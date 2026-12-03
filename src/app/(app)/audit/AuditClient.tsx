@@ -8,6 +8,7 @@ import { gradeFor } from "@/lib/seo/score";
 import { ScoreRing, scoreColor } from "@/components/ScoreRing";
 import { downloadCsv } from "@/lib/csv";
 import { SaveToProject } from "@/components/SaveToProject";
+import { usePrefillUrl } from "@/components/usePrefillUrl";
 import { CrawlerTable } from "@/components/CrawlerTable";
 import { DownloadReportButton, StartOverButton, fileSlug } from "@/components/ResultActions";
 import type { CrawlerAccess } from "@/lib/seo/geo";
@@ -47,6 +48,7 @@ export function AuditClient() {
   const abortRef = useRef<AbortController | null>(null);
 
   const running = phase === "discovering" || phase === "crawling";
+  usePrefillUrl(setUrl, phase === "idle");
 
   function startOver() {
     abortRef.current?.abort();
