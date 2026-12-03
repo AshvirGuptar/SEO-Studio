@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { Wordmark } from "./Wordmark";
-import { HELP_LINKS, TOOLS, toolStatus } from "./nav";
+import { activeHelpHref, HELP_LINKS, TOOLS, toolStatus } from "./nav";
 import type { SessionUser } from "./session";
 import { SignOutButton } from "./SignOutButton";
 import { Crown } from "./Crown";
@@ -119,7 +119,7 @@ function NavLinks({ authEnabled, dataEnabled, user, path }: Props & { path: stri
         ),
       )}
       <span className="label mt-6 px-3">Help</span>
-      {HELP_LINKS.map((l) => <NavLink key={l.href} href={l.href} name={l.name} active={path.startsWith(l.href)} />)}
+      {HELP_LINKS.map((l) => <NavLink key={l.href} href={l.href} name={l.name} active={activeHelpHref(path) === l.href} />)}
       {user && authEnabled && <NavLink href="/account" name="Account" active={path.startsWith("/account")} />}
       {user?.role === "admin" && <NavLink href="/admin" name="Team & access" active={path.startsWith("/admin")} />}
 

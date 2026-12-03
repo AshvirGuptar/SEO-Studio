@@ -43,7 +43,7 @@ The work didn't land in the planned order, so this is the honest picture at the 
 | Client role, abuse controls on tool APIs, tool registry | Week 2 | **Done** (Nov 25) |
 | AI rewrite (Content Optimizer) | Week 3 | **Done** (Nov 25), tested against a fake Claude server; first real use on the live site still to do |
 | GEO Optimization | Week 3 | **Done** (Nov 25): rewrite, FAQ, schema builder, AI access kit; tested against a fake Claude server, first real use on the live site still to do |
-| Client pilot, card-based dashboard, guided demo | Week 4 | Not started; AI Visibility being done early frees Week 4 time for these |
+| Client pilot, card-based dashboard, guided demo | Week 4 | Guided demo and "How we measure" **done** (Dec 3); pilot, dashboard, case study and demo video not started |
 
 **What this changes:** everything for Weeks 2–3 is built, so Weeks 4–5 can
 focus on the pilot, dashboard, demo and show. Still to do by people, not code: one real AI Visibility
@@ -240,11 +240,13 @@ brand, and reorganize the UI around a client's work. The app should be demo-read
         and the next recommended action.
   - [ ] Tools open from cards in a project context.
   - [ ] Device sweep and accessibility pass afterwards.
-- [ ] **Guide + guided demo:**
-  - [ ] An interactive walkthrough on a sample project (the "Example PC" store): audit → fix with
-        GEO Optimization → re-score → visibility check.
-  - [ ] A "How we measure" page explaining each check and the guidance behind it, so users can see
-        *why* a fix should help.
+- [~] **Guide + guided demo** (walkthrough and "How we measure" done Dec 3; the case study waits on pilot data):
+  - [x] An interactive walkthrough on a sample project (the "Example PC" store): audit → fix with
+        GEO Optimization → re-score → visibility check. `/guide/demo`, works signed out; scores come
+        from the real engine, and the two AI steps show prepared example output, so it never calls Claude.
+  - [x] A "How we measure" page explaining each check and the guidance behind it, so users can see
+        *why* a fix should help. `/guide/how-we-measure`, generated from `src/lib/seo/methodology.ts`
+        (a test keeps it in sync with the engine's check ids and weights).
   - [ ] A case study with anonymized pilot before/after results.
 - [ ] **Short demo video** for the portfolio card (a backup if the live demo misbehaves).
 
