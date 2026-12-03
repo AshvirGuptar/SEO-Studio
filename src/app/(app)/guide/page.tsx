@@ -24,6 +24,18 @@ export default function GuidePage() {
             A practical playbook for website and online-store owners: what each tool is for, the order to use them in,
             and what “good” looks like. Work through it top to bottom the first time, then repeat the cycle monthly.
           </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link href="/guide/demo" className="card group block transition hover:border-accent/50">
+              <span className="text-xs font-medium uppercase tracking-wide text-accent">New here? Start with this</span>
+              <span className="mt-1 block font-medium">Guided demo on a sample store →</span>
+              <span className="mt-1 block text-sm text-muted">Audit a product page, fix it with GEO Optimization, re-score it and check AI visibility, in four steps. No account needed.</span>
+            </Link>
+            <Link href="/guide/how-we-measure" className="card group block transition hover:border-accent/50">
+              <span className="text-xs font-medium uppercase tracking-wide text-subtle">Reference</span>
+              <span className="mt-1 block font-medium">How we measure →</span>
+              <span className="mt-1 block text-sm text-muted">Every SEO and GEO check: what passes, its weight, and why the fix should help.</span>
+            </Link>
+          </div>
         </header>
 
         <Section id="tools" title="The tools at a glance">
@@ -187,7 +199,7 @@ export default function GuidePage() {
         <Section id="scores" title="Understanding scores">
           <div className="grid gap-4 md:grid-cols-[1fr_1fr]">
             <div className="space-y-2 text-sm">
-              <p>Every check is weighted by importance. Passing earns full credit, a warning half, a failure none; notices don’t count.</p>
+              <p>Every check is weighted by importance. Passing earns full credit, a warning half, a failure none; notices don’t count. <Link href="/guide/how-we-measure" className="text-accent hover:underline">See every check and its weight</Link>.</p>
               <ul className="space-y-1.5">
                 <li><Dot c="bg-pass" /> <b>90–100 (A)</b> Excellent; only polish left.</li>
                 <li><Dot c="bg-pass" /> <b>80–89 (B)</b> Good; fix the remaining warnings.</li>
@@ -248,8 +260,9 @@ export default function GuidePage() {
               Page Analyzer or Site Audit to get a shareable report, or <b>Save to project</b> (when signed in) to keep it and track changes over time.
             </Faq>
             <Faq q="Can it write copy for me?">
-              AI rewriting of titles, meta descriptions and product descriptions is planned. Every AI suggestion will be scored
-              by the same rules you see today.
+              Yes, with a UW account: <b>AI Rewrite</b> suggests titles, meta descriptions and product descriptions, and <b>GEO
+              Optimization</b> rewrites a page answer-first. Every AI suggestion is re-scored by the same rules and fact-checked
+              before it&apos;s shown as acceptable. The <Link href="/guide/demo" className="text-accent hover:underline">guided demo</Link> shows a prepared example.
             </Faq>
           </div>
         </Section>

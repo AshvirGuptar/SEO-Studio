@@ -30,7 +30,18 @@ export const TOOLS: Tool[] = [
 ];
 
 /** Non-tool links shown below the tools in the sidebar. */
-export const HELP_LINKS = [{ href: "/guide", name: "Guide" }];
+export const HELP_LINKS = [
+  { href: "/guide", name: "Guide" },
+  { href: "/guide/demo", name: "Guided demo" },
+  { href: "/guide/how-we-measure", name: "How we measure" },
+];
+
+/** The help link to highlight for a path: the longest matching href, so /guide/demo doesn't also light up Guide. */
+export function activeHelpHref(path: string): string | undefined {
+  return HELP_LINKS.map((l) => l.href)
+    .filter((h) => path === h || path.startsWith(`${h}/`))
+    .sort((a, b) => b.length - a.length)[0];
+}
 
 /** A tool's effective status given whether saved data is available. */
 export function toolStatus(t: Tool, dataEnabled: boolean): Tool["status"] {
