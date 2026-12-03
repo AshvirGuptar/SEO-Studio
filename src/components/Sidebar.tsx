@@ -84,7 +84,7 @@ function Nav({ authEnabled, dataEnabled, user, path }: Props & { path: string })
   );
 }
 
-function NavLink({ href, name, active, premium }: { href: string; name: string; active: boolean; premium?: boolean }) {
+function NavLink({ href, name, active, premium, icon }: { href: string; name: string; active: boolean; premium?: boolean; icon?: React.ReactNode }) {
   return (
     <Link
       href={href}
@@ -94,6 +94,7 @@ function NavLink({ href, name, active, premium }: { href: string; name: string; 
       }`}
     >
       {active && <span className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-accent" />}
+      {icon}
       {premium ? (
         <span className="flex items-center gap-1.5 text-premium" title="Premium: needs an approved account">
           {name}<Crown size={13} /><span className="sr-only"> (premium)</span>
@@ -106,7 +107,10 @@ function NavLink({ href, name, active, premium }: { href: string; name: string; 
 function NavLinks({ authEnabled, dataEnabled, user, path }: Props & { path: string }) {
   return (
     <div className="flex flex-1 flex-col gap-0.5">
-      <span className="label px-3">Tools</span>
+      {/* Back to the home page (the project workspace when signed in). One fixed label: the sidebar renders
+          before the session is known, so a signed-in-only label would flicker. */}
+      <NavLink href="/" name="Home" active={path === "/"} icon={<HomeIcon />} />
+      <span className="label mt-6 px-3">Tools</span>
       {TOOLS.map((t) =>
         toolStatus(t, dataEnabled) === "soon" ? (
           <span key={t.href} title={t.needsAuth ? "Available once a database is connected" : undefined}
@@ -145,5 +149,13 @@ function NavLinks({ authEnabled, dataEnabled, user, path }: Props & { path: stri
         </div>
       )}
     </div>
+  );
+}
+
+function HomeIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mr-2 shrink-0">
+      <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
+    </svg>
   );
 }
