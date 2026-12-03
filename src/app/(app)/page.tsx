@@ -23,7 +23,7 @@ export default function Home() {
             <h2 className="text-xl font-semibold tracking-tight">Everything in one studio</h2>
             <p className="text-sm text-muted">Hover a tool to see what it&apos;s for.</p>
           </div>
-          <Link href="/guide" className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">Read the playbook →</Link>
+          <Link href="/guide" className="inline-flex min-h-10 items-center text-sm text-accent underline underline-offset-2 hover:text-accent-hover">Read the playbook →</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-flow-row-dense xl:grid-cols-3">
           {TOOLS.map((t, i) => {

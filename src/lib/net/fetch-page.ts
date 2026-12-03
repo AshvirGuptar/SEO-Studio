@@ -4,7 +4,9 @@
  * private/internal network addresses (cloud metadata, localhost, LAN).
  */
 import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
+import { lookup as dnsLookup, type LookupAddress } from "node:dns";
+import { BlockList, isIP, type LookupFunction } from "node:net";
+import { Agent, fetch as undiciFetch, type Response as UndiciResponse } from "undici";
 
 export class FetchPageError extends Error {
   constructor(message: string, public status = 400) {
@@ -27,29 +29,64 @@ const MAX_REDIRECTS = 5;
 const TIMEOUT_MS = 15_000;
 const USER_AGENT = "SEOGEOStudioBot/0.2 (+internal SEO/GEO audit tool)";
 
+/**
+ * Address ranges the fetcher must never reach. Matched on the parsed address (net.BlockList), not on
+ * text, so every spelling of an address is covered: "::ffff:7f00:1" is 127.0.0.1, for example.
+ * IPv6 ranges that embed or tunnel to IPv4 (mapped, compatible, NAT64, 6to4, Teredo) are blocked whole.
+ */
+// Two lists: Node's BlockList checks IPv4 addresses against IPv6 rules too (as ::ffff:a.b.c.d), so the
+// IPv4-mapped rule below would otherwise block every IPv4 address.
+const BLOCKED_V4 = new BlockList();
+const BLOCKED_V6 = new BlockList();
+for (const [net, prefix] of [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16],
+  ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.0.2.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15],
+  ["198.51.100.0", 24], ["203.0.113.0", 24], ["224.0.0.0", 3],
+] as const) BLOCKED_V4.addSubnet(net, prefix, "ipv4");
+for (const [net, prefix] of [
+  ["::", 96],            // unspecified, loopback (::1) and IPv4-compatible (::a.b.c.d)
+  ["::ffff:0:0", 96],    // IPv4-mapped
+  ["64:ff9b::", 96],     // NAT64
+  ["64:ff9b:1::", 48],   // local-use NAT64
+  ["100::", 64],         // discard-only
+  ["2001::", 32],        // Teredo
+  ["2001:db8::", 32],    // documentation
+  ["2002::", 16],        // 6to4
+  ["fc00::", 7],         // unique local
+  ["fe80::", 10],        // link-local
+  ["fec0::", 10],        // old site-local
+  ["ff00::", 8],         // multicast
+] as const) BLOCKED_V6.addSubnet(net, prefix, "ipv6");
+
 export function isPrivateAddress(ip: string): boolean {
   const v = isIP(ip);
-  if (v === 4) {
-    const [a, b] = ip.split(".").map(Number);
-    return (
-      a === 0 || a === 10 || a === 127 ||
-      (a === 100 && b >= 64 && b <= 127) ||
-      (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) ||
-      (a === 198 && (b === 18 || b === 19)) ||
-      a >= 224
-    );
-  }
-  if (v === 6) {
-    const s = ip.toLowerCase();
-    if (s === "::" || s === "::1") return true;
-    const mapped = s.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-    if (mapped) return isPrivateAddress(mapped[1]);
-    return /^(fc|fd|fe8|fe9|fea|feb|ff)/.test(s);
-  }
-  return true;
+  if (v === 0) return true;
+  return v === 4 ? BLOCKED_V4.check(ip, "ipv4") : BLOCKED_V6.check(ip, "ipv6");
 }
+
+/**
+ * DNS lookup for the HTTP connection itself. Checking a hostname before fetching isn't enough: a
+ * hostile DNS server can answer with a public address for the check and a private one for the
+ * connection (DNS rebinding). Validating inside the connection's own lookup closes that gap, for
+ * the first request and every redirect.
+ */
+export function makeSafeLookup(resolve: typeof dnsLookup = dnsLookup): LookupFunction {
+  return (hostname, options, callback) => {
+    resolve(hostname, { ...options, all: true }, (err, addresses) => {
+      if (err) return callback(err, "", 0);
+      const list = addresses as unknown as LookupAddress[];
+      if (!list.length || list.some((a) => isPrivateAddress(a.address))) {
+        const e = Object.assign(new Error(`${hostname} resolves to a private network address.`), { code: "EPRIVATE" });
+        return callback(e, "", 0);
+      }
+      if ((options as { all?: boolean }).all) return (callback as unknown as (e: null, a: LookupAddress[]) => void)(null, list);
+      callback(null, list[0].address, list[0].family);
+    });
+  };
+}
+
+/** Connections made by fetchPage resolve hostnames through makeSafeLookup(). */
+const safeAgent = new Agent({ connect: { lookup: makeSafeLookup() } });
 
 export function normalizeInputUrl(input: string): URL {
   const s = input.trim();
@@ -95,14 +132,17 @@ export async function fetchPage(input: string, opts: FetchOptions = {}): Promise
 
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
     await assertPublicHost(url);
-    let res: Response;
+    let res: UndiciResponse;
     try {
-      res = await fetch(url, {
+      res = await undiciFetch(url, {
+        dispatcher: safeAgent,
         redirect: "manual",
         signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { "user-agent": USER_AGENT, accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5" },
       });
     } catch (e) {
+      const cause = (e as { cause?: { code?: string } }).cause;
+      if (cause?.code === "EPRIVATE") throw new FetchPageError("That host resolves to a private network address.");
       const msg = e instanceof Error && e.name === "TimeoutError" ? "The page took too long to respond." : "Couldn't connect to that site.";
       throw new FetchPageError(msg, 502);
     }
@@ -133,7 +173,7 @@ export async function fetchPage(input: string, opts: FetchOptions = {}): Promise
   throw new FetchPageError("Too many redirects.", 508);
 }
 
-async function readCapped(res: Response, maxBytes: number): Promise<string> {
+async function readCapped(res: UndiciResponse, maxBytes: number): Promise<string> {
   if (!res.body) return "";
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];

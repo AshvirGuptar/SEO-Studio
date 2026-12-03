@@ -18,7 +18,7 @@
   --border-strong: #34343a;
   --foreground: #f4f4f5;
   --muted: #a1a1aa;
-  --subtle: #71717a;
+  --subtle: #85858e;      /* 4.6–5.4:1 on every surface (WCAG AA); keep dimmer than --muted */
 
   --accent: #f15a29;
   --accent-hover: #ff6d3f;
@@ -81,6 +81,11 @@ body {
 ::selection { background: rgb(241 90 41 / 0.35); }
 
 @layer components {
+  /* Hidden until focused with the keyboard (first Tab on every page). */
+  .skip-link {
+    @apply fixed left-4 top-3 z-50 -translate-y-20 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition focus:translate-y-0;
+  }
+
   .card {
     @apply rounded-2xl border border-border bg-surface p-5;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 1px 2px rgb(0 0 0 / 0.4);
@@ -147,5 +152,11 @@ body {
  * Lives in the base layer so responsive grid-cols-* utilities still override it.
  */
 @layer base {
+  /* Keyboard focus: one clear ring everywhere (orange is reserved for focus, actions and brand). */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   .grid { grid-template-columns: minmax(0, 1fr); }
 }

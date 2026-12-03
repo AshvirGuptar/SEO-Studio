@@ -149,7 +149,16 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
     try {
       for (;;) {
         if (stopRef.current) break;
-        const step = await api<{ kind: string; remaining: number }>(`/api/visibility/runs/${runId}/next`, { method: "POST" });
+        // On "too many requests", wait as told and try again instead of stopping the run.
+        const res = await fetch(`/api/visibility/runs/${runId}/next`, { method: "POST" });
+        if (res.status === 429) {
+          const wait = Math.min(Number(res.headers.get("retry-after")) || 10, 60);
+          await new Promise((r) => setTimeout(r, wait * 1000));
+          continue;
+        }
+        const body = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(body?.error ?? `Request failed (${res.status}).`);
+        const step = body as { kind: string; remaining: number };
         const run = await api<SerializedRun>(`/api/visibility/runs/${runId}`);
         setData((d) => (d ? { ...d, runs: d.runs.map((r) => (r.id === runId ? run : r)) } : d));
         if (step.kind === "idle" || step.remaining === 0) break;

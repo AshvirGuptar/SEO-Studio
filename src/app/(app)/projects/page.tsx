@@ -32,8 +32,8 @@ async function ProjectList({ viewer }: { viewer: CurrentUser }) {
         <div className="card text-sm text-muted">No projects have been shared with you yet. Ask the team that invited you.</div>
       ) : projects.length === 0 ? (
         <div className="card text-sm text-muted">
-          No projects yet. Create one above, or run the <Link href="/analyzer" className="text-accent hover:underline">Page Analyzer</Link> or{" "}
-          <Link href="/audit" className="text-accent hover:underline">Site Audit</Link> and click <b className="text-foreground">Save to project</b>.
+          No projects yet. Create one above, or run the <Link href="/analyzer" className="text-accent underline underline-offset-2 hover:text-accent-hover">Page Analyzer</Link> or{" "}
+          <Link href="/audit" className="text-accent underline underline-offset-2 hover:text-accent-hover">Site Audit</Link> and click <b className="text-foreground">Save to project</b>.
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

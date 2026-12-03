@@ -38,7 +38,7 @@ async function Projects({ viewer, initial }: { viewer: CurrentUser; initial: str
   if (projects.length === 0) {
     return (
       <div className="card text-sm text-muted">
-        AI Visibility tracks a project&apos;s brand over time. <Link href="/projects" className="text-accent hover:underline">Create a project</Link> first,
+        AI Visibility tracks a project&apos;s brand over time. <Link href="/projects" className="text-accent underline underline-offset-2 hover:text-accent-hover">Create a project</Link> first,
         then come back here to add the questions your customers ask.
       </div>
     );

@@ -199,7 +199,7 @@ export default function GuidePage() {
         <Section id="scores" title="Understanding scores">
           <div className="grid gap-4 md:grid-cols-[1fr_1fr]">
             <div className="space-y-2 text-sm">
-              <p>Every check is weighted by importance. Passing earns full credit, a warning half, a failure none; notices don’t count. <Link href="/guide/how-we-measure" className="text-accent hover:underline">See every check and its weight</Link>.</p>
+              <p>Every check is weighted by importance. Passing earns full credit, a warning half, a failure none; notices don’t count. <Link href="/guide/how-we-measure" className="text-accent underline underline-offset-2 hover:text-accent-hover">See every check and its weight</Link>.</p>
               <ul className="space-y-1.5">
                 <li><Dot c="bg-pass" /> <b>90–100 (A)</b> Excellent; only polish left.</li>
                 <li><Dot c="bg-pass" /> <b>80–89 (B)</b> Good; fix the remaining warnings.</li>
@@ -262,7 +262,7 @@ export default function GuidePage() {
             <Faq q="Can it write copy for me?">
               Yes, with a UW account: <b>AI Rewrite</b> suggests titles, meta descriptions and product descriptions, and <b>GEO
               Optimization</b> rewrites a page answer-first. Every AI suggestion is re-scored by the same rules and fact-checked
-              before it&apos;s shown as acceptable. The <Link href="/guide/demo" className="text-accent hover:underline">guided demo</Link> shows a prepared example.
+              before it&apos;s shown as acceptable. The <Link href="/guide/demo" className="text-accent underline underline-offset-2 hover:text-accent-hover">guided demo</Link> shows a prepared example.
             </Faq>
           </div>
         </Section>
@@ -294,7 +294,7 @@ function Step({ n, title, href, children }: { n: number; title: string; href?: s
       <div className="min-w-0 flex-1 space-y-2 text-sm text-muted [&_b]:text-foreground [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-base font-medium text-foreground">{title}</h3>
-          {href && <Link href={href} className="text-xs font-medium text-accent hover:underline">Open tool →</Link>}
+          {href && <Link href={href} className="text-xs font-medium text-accent underline underline-offset-2 hover:text-accent-hover">Open tool →</Link>}
         </div>
         {children}
       </div>
@@ -314,7 +314,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 function ToolRow({ href, name, q, when }: { href: string; name: string; q: string; when: string }) {
   return (
     <tr>
-      <td className="py-2.5 pr-4"><Link href={href} className="font-medium text-accent hover:underline">{name}</Link></td>
+      <td className="py-2.5 pr-4"><Link href={href} className="font-medium text-accent underline underline-offset-2 hover:text-accent-hover">{name}</Link></td>
       <td className="py-2.5 pr-4 text-muted">{q}</td>
       <td className="py-2.5 text-subtle">{when}</td>
     </tr>

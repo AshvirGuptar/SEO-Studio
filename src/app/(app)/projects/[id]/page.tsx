@@ -54,8 +54,8 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
 
       {audits.length === 0 && (
         <div className="card text-sm text-muted">
-          Nothing saved yet. Run the <Link href="/analyzer" className="text-accent hover:underline">Page Analyzer</Link> or{" "}
-          <Link href="/audit" className="text-accent hover:underline">Site Audit</Link>, then click <b className="text-foreground">Save to project</b>.
+          Nothing saved yet. Run the <Link href="/analyzer" className="text-accent underline underline-offset-2 hover:text-accent-hover">Page Analyzer</Link> or{" "}
+          <Link href="/audit" className="text-accent underline underline-offset-2 hover:text-accent-hover">Site Audit</Link>, then click <b className="text-foreground">Save to project</b>.
           Save again after making changes to track progress.
         </div>
       )}

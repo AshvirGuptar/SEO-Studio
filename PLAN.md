@@ -242,9 +242,9 @@ brand, and reorganize the UI around a client's work. The app should be demo-read
         clients see only their projects).
   - [x] Tools open from cards in a project context (`?project=&url=` pre-fills the tool and the
         Save to project choice).
-  - [~] Device sweep and accessibility pass afterwards. Device sweep done Dec 3: 16 pages on iPhone
-        SE, Pixel 7 and iPad mini with no sideways scrolling. An accessibility pass (keyboard,
-        screen reader labels, contrast) is still to do.
+  - [x] Device sweep and accessibility pass afterwards (Dec 3): 16 pages on iPhone SE, Pixel 7 and
+        iPad mini with no sideways scrolling; axe-core finds 0 WCAG A/AA issues on 22 page scans after
+        fixing text contrast and in-text links; skip link, focus ring and Escape-to-close checked.
 - [~] **Guide + guided demo** (walkthrough and "How we measure" done Dec 3; the case study waits on pilot data):
   - [x] An interactive walkthrough on a sample project (the "Example PC" store): audit → fix with
         GEO Optimization → re-score → visibility check. `/guide/demo`, works signed out; scores come
@@ -277,7 +277,10 @@ documented v1.0.
       calls the AI, so it's the safe fallback; plus a prepared account); what worked, what didn't, and
       what we learned building with AI agents.
 - [ ] **v1.0 release:** fixes from show feedback, a final security review (auth guards, rate
-      limits, secrets), production smoke test, and a tagged release.
+      limits, secrets), production smoke test, and a tagged release. (Pre-show review done Dec 3:
+      fixed an SSRF bypass through IPv6 address forms and DNS rebinding, an open redirect on sign-in,
+      a missing rate limit on AI Visibility, and added security headers. Open: unverified UW sign-ups,
+      see Risks.)
 - [ ] **Handoff docs:** README (setup, sign-in, adding a tool via the registry), an admin guide
       (invites, roles, AI budget), refreshed CLAUDE.md, and a final Development log row with a retrospective.
 - [ ] **Portfolio card + Canvas:** title, link (live site + repo), a short reflection; each
