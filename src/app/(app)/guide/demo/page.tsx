@@ -3,6 +3,7 @@ import Link from "next/link";
 import { scoreAllDemoCombos } from "@/lib/demo/score";
 import { aiModel, webSearchMaxUses } from "@/lib/ai/config";
 import { DemoClient } from "./DemoClient";
+import { TourStart } from "./TourStart";
 
 export const metadata: Metadata = { title: "Guided demo" };
 
@@ -34,6 +35,8 @@ export default async function GuidedDemoPage() {
           calls an AI model or costs anything.
         </p>
       </header>
+      <TourStart />
+      <h2 className="pt-2 text-xl font-semibold tracking-tight">Or watch the cycle on a sample store</h2>
       <DemoClient scores={scores} today={today} model={aiModel()} maxSearches={webSearchMaxUses()} />
     </div>
   );

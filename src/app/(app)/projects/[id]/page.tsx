@@ -10,6 +10,7 @@ import { SetupNotice } from "@/components/SetupNotice";
 import { Time } from "@/components/Time";
 import { paginate } from "@/lib/pagination";
 import { ProjectActions } from "./ProjectActions";
+import { QuickReport } from "../QuickReport";
 import { DeleteAuditButton } from "./DeleteAuditButton";
 
 export const metadata: Metadata = { title: "Project" };
@@ -52,10 +53,12 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
         </div>
       </div>
 
+      {editor && <QuickReport project={{ id: project.id, name: project.name, domain: project.domain }} />}
+
       {audits.length === 0 && (
         <div className="card text-sm text-muted">
-          Nothing saved yet. Run the <Link href="/analyzer" className="text-accent hover:underline">Page Analyzer</Link> or{" "}
-          <Link href="/audit" className="text-accent hover:underline">Site Audit</Link>, then click <b className="text-foreground">Save to project</b>.
+          Nothing saved yet. Run the <Link href="/analyzer" className="text-accent underline underline-offset-2 hover:text-accent-hover">Page Analyzer</Link> or{" "}
+          <Link href="/audit" className="text-accent underline underline-offset-2 hover:text-accent-hover">Site Audit</Link>, then click <b className="text-foreground">Save to project</b>.
           Save again after making changes to track progress.
         </div>
       )}

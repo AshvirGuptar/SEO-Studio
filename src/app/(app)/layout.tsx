@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Sidebar } from "@/components/Sidebar";
 import { SessionProvider, type SessionUser } from "@/components/session";
 import { AccessGate } from "@/components/AccessGate";
+import { Tour } from "@/components/Tour";
 import { getCurrentUser, isAuthEnabled } from "@/lib/auth/server";
 import { dataEnabled, openModeEnabled, publicToolsEnabled } from "@/lib/auth/enabled";
 import { openModeUser } from "@/lib/auth/open-mode";
@@ -16,10 +17,12 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
   const hasData = dataEnabled();
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
+      {/* First thing keyboard users reach: jump past the navigation. */}
+      <a href="#main" className="skip-link">Skip to main content</a>
       <Suspense fallback={<Sidebar authEnabled={authEnabled} dataEnabled={hasData} user={null} />}>
         <SidebarWithUser authEnabled={authEnabled} dataEnabled={hasData} />
       </Suspense>
-      <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-6 sm:px-6 md:py-8 lg:px-8 lg:py-10">
+      <main id="main" tabIndex={-1} className="mx-auto w-full outline-none min-w-0 max-w-6xl flex-1 px-4 py-6 sm:px-6 md:py-8 lg:px-8 lg:py-10">
         <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-surface/60" />}>
           <Gate authEnabled={authEnabled}>{children}</Gate>
         </Suspense>
@@ -61,5 +64,5 @@ async function Gate({ authEnabled, children }: { authEnabled: boolean; children:
   // The proxy only checks that a session cookie exists. If that session was revoked (password reset,
   // expired), send the visitor to sign in instead of showing a half-signed-out app.
   if (authEnabled && !user && !publicToolsEnabled()) redirect("/sign-in");
-  return <SessionProvider value={{ authEnabled, user }}>{children}</SessionProvider>;
+  return <SessionProvider value={{ authEnabled, user }}>{children}<Tour /></SessionProvider>;
 }

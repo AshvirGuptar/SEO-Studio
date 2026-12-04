@@ -9,8 +9,12 @@ export const RATE_LIMITS = {
   discover: { limit: 10, windowSec: 60 },
   /** Site Audit pages: a crawl sends a few per second, so this is generous. */
   auditPage: { limit: 300, windowSec: 60 },
+  /** GEO Optimization "Quick optimize": fetch one page and turn it into a draft. */
+  geoImport: { limit: 20, windowSec: 60 },
   /** AI rewrite (also capped by the AI budget). */
   aiRewrite: { limit: 10, windowSec: 60 },
+  /** AI Visibility: one question answered per call, per person (a 25-question run fits in a minute). */
+  aiVisibility: { limit: 30, windowSec: 60 },
   /** GEO Optimization AI (answer-first rewrite, FAQ generator), per person; also capped by the AI budget. */
   aiGeo: { limit: 10, windowSec: 60 },
 } as const;

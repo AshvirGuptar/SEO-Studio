@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Logo } from "@/components/Logo";
 import { getCurrentUser, isAuthEnabled, isEmailEnabled, isGoogleEnabled, PASSWORD_LIMITS, RESET_LINK_MINUTES } from "@/lib/auth/server";
 import { accessConfigFromEnv, signupLabel } from "@/lib/auth/access";
+import { safeNextPath } from "@/lib/auth/next-path";
 import { GoogleButton } from "./GoogleButton";
 import { EmailAuthForm } from "./EmailAuthForm";
 
@@ -19,7 +20,7 @@ export default function SignInPage(props: PageProps<"/sign-in">) {
 
 async function SignIn({ searchParams }: PageProps<"/sign-in">) {
   const { next, error, mode } = await searchParams;
-  const nextPath = typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  const nextPath = safeNextPath(next);
   if (!isAuthEnabled()) redirect("/");
   if (await getCurrentUser()) redirect(nextPath);
   const google = isGoogleEnabled();

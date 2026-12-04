@@ -55,7 +55,7 @@ export function projectToolLinks(p: Pick<ProjectCardData, "id" | "domain">) {
     project: `/projects/${p.id}`,
     analyzer: `/analyzer?${withUrl}`,
     audit: `/audit?${withUrl}`,
-    geo: `/geo-optimization?${q}`,
+    geo: `/geo-optimization?${withUrl}`, // Quick optimize picks up ?url=
     visibility: `/ai-visibility?${q}`,
   };
 }

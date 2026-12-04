@@ -60,7 +60,7 @@ export function AiUnavailable({ access, feature }: { access: AiAccess; feature: 
   const msg: Record<Exclude<AiAccess, "ready">, React.ReactNode> = {
     "no-key": <>AI isn&apos;t switched on yet: an admin needs to add ANTHROPIC_API_KEY in Vercel. The free parts of this tool still work.</>,
     "read-only": <>Your account has read-only access, so {feature} isn&apos;t available.</>,
-    signin: <>{feature} runs on paid AI, so it needs an account. <Link href={`/sign-in?next=${next}`} className="text-accent hover:underline">Sign in</Link> or <Link href={`/sign-in?mode=signup&next=${next}`} className="text-accent hover:underline">create one with your UW email</Link>.</>,
+    signin: <>{feature} runs on paid AI, so it needs an account. <Link href={`/sign-in?next=${next}`} className="text-accent underline underline-offset-2 hover:text-accent-hover">Sign in</Link> or <Link href={`/sign-in?mode=signup&next=${next}`} className="text-accent underline underline-offset-2 hover:text-accent-hover">create one with your UW email</Link>.</>,
     pending: <>Your account is waiting for an admin to approve it. {feature} unlocks once they do.</>,
     disabled: <>Your account doesn&apos;t have access. Contact an admin if this is a mistake.</>,
     setup: <>AI features need a database for usage limits. Add DATABASE_URL to switch them on.</>,

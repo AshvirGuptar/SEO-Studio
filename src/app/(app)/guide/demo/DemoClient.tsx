@@ -98,7 +98,7 @@ function AuditStep({ score }: { score: DemoScore }) {
     <div className="space-y-5">
       <section className="card space-y-4">
         <StepIntro n={1} title="Audit the product page">
-          This is what the <Link href="/analyzer" className="text-accent hover:underline">Page Analyzer</Link> reports for the Aurora 12GB
+          This is what the <Link href="/analyzer" className="text-accent underline underline-offset-2 hover:text-accent-hover">Page Analyzer</Link> reports for the Aurora 12GB
           product page, targeting the keyword <b>“{DEMO.keyword}”</b>, with the store&apos;s robots.txt checked.
         </StepIntro>
         <PageCard />
@@ -149,7 +149,7 @@ function FixStep({ before, now, applied, toggle, setAll, today }: {
     <div className="space-y-5">
       <section className="card space-y-4">
         <StepIntro n={2} title="Fix it with GEO Optimization">
-          Each card below is one fix from <Link href="/geo-optimization" className="text-accent hover:underline">GEO Optimization</Link> or
+          Each card below is one fix from <Link href="/geo-optimization" className="text-accent underline underline-offset-2 hover:text-accent-hover">GEO Optimization</Link> or
           the Guide&apos;s GEO checklist. Apply them in any order and watch the page get re-scored. Free fixes are rule-based and
           work for everyone. The <Crown size={12} className="inline align-[-1px]" /> AI fix shows a prepared example, because the live
           version calls Claude and needs a UW account.
@@ -313,7 +313,7 @@ function RescoreStep({ before, now, applied, onBack }: { before: DemoScore; now:
         </StepIntro>
         {applied.size === 0 ? (
           <Notice>
-            No fixes applied yet, so the scores haven&apos;t moved. <button type="button" className="text-accent hover:underline" onClick={onBack}>Go back and apply some fixes</button>.
+            No fixes applied yet, so the scores haven&apos;t moved. <button type="button" className="text-accent underline underline-offset-2 hover:text-accent-hover" onClick={onBack}>Go back and apply some fixes</button>.
           </Notice>
         ) : (
           <p className="text-sm text-muted">{applied.size} of {ALL_FIXES.length} fixes applied.</p>
@@ -346,7 +346,7 @@ function RescoreStep({ before, now, applied, onBack }: { before: DemoScore; now:
         <CheckList checks={remaining} />
         <p className="mt-3 text-xs text-subtle">
           A high score means nothing on the page is holding it back. It doesn&apos;t guarantee an AI assistant will cite you;
-          the next step shows how we measure that. <Link href="/guide/how-we-measure" className="text-accent hover:underline">How each check is scored</Link>.
+          the next step shows how we measure that. <Link href="/guide/how-we-measure" className="text-accent underline underline-offset-2 hover:text-accent-hover">How each check is scored</Link>.
         </p>
       </section>
     </div>
@@ -409,7 +409,7 @@ function VisibilityStep({ model, maxSearches }: { model: string; maxSearches: nu
     <div className="space-y-5">
       <section className="card space-y-4">
         <StepIntro n={4} title="Check what AI assistants say">
-          A better page is only half the story. <Link href="/ai-visibility" className="text-accent hover:underline">AI Visibility</Link> asks
+          A better page is only half the story. <Link href="/ai-visibility" className="text-accent underline underline-offset-2 hover:text-accent-hover">AI Visibility</Link> asks
           an AI assistant with live web search the questions your customers ask, then records whether it names your brand and cites your site.
         </StepIntro>
         <Notice>

@@ -149,7 +149,16 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
     try {
       for (;;) {
         if (stopRef.current) break;
-        const step = await api<{ kind: string; remaining: number }>(`/api/visibility/runs/${runId}/next`, { method: "POST" });
+        // On "too many requests", wait as told and try again instead of stopping the run.
+        const res = await fetch(`/api/visibility/runs/${runId}/next`, { method: "POST" });
+        if (res.status === 429) {
+          const wait = Math.min(Number(res.headers.get("retry-after")) || 10, 60);
+          await new Promise((r) => setTimeout(r, wait * 1000));
+          continue;
+        }
+        const body = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(body?.error ?? `Request failed (${res.status}).`);
+        const step = body as { kind: string; remaining: number };
         const run = await api<SerializedRun>(`/api/visibility/runs/${runId}`);
         setData((d) => (d ? { ...d, runs: d.runs.map((r) => (r.id === runId ? run : r)) } : d));
         if (step.kind === "idle" || step.remaining === 0) break;
@@ -245,7 +254,7 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
 
           {/* ---------- setup ---------- */}
           {!(setupOpen ?? (!data.setup || runs.length === 0 || !saved)) ? (
-            <section className="card flex flex-wrap items-center justify-between gap-3">
+            <section className="card flex flex-wrap items-center justify-between gap-3" data-tour="visibility-setup">
               <div className="min-w-0 text-sm">
                 <h2 className="font-medium">Questions and brands</h2>
                 <p className="mt-1 text-muted">
@@ -256,7 +265,7 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
               <button type="button" className="btn-ghost" onClick={() => setSetupOpen(true)}>Edit setup</button>
             </section>
           ) : (
-          <section className="card space-y-4">
+          <section className="card space-y-4" data-tour="visibility-setup">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-medium">Questions and brands</h2>
               <div className="flex flex-wrap gap-2">

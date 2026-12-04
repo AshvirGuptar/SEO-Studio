@@ -29,7 +29,7 @@ export default function HowWeMeasurePage() {
           <p className="mt-2 max-w-3xl text-muted">
             Every score in SEO &amp; GEO Studio comes from {MEASURED_CHECKS.length} rule-based checks. They&apos;re deterministic: the
             same page always gets the same score, and no AI model is involved. Here is each check, what passes, and why fixing it
-            should help. Want to see them in action? Take the <Link href="/guide/demo" className="text-accent hover:underline">guided demo</Link>.
+            should help. Want to see them in action? Take the <Link href="/guide/demo" className="text-accent underline underline-offset-2 hover:text-accent-hover">guided demo</Link>.
           </p>
         </header>
 

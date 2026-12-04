@@ -15,10 +15,10 @@ Built as a TCSS 490 Artifact 5 moonshot.
 | **URL Optimizer** | Bulk-check URLs, generate clean slugs, export a redirect map | Live |
 | **Site Audit** | Crawl up to 500 pages: broken pages/links, redirects, duplicates, thin content, orphans, sitemap gaps, AI visibility, avg GEO score, PDF report | Live |
 | **Keyword Clusters** | Group keywords by topic and intent, map them to pages, find content gaps and cannibalization | Live |
-| **Guide** | Step-by-step playbook for site and store owners | Live |
-| **GEO Optimization** (Premium) | Fix GEO issues: answer-first rewrite with before/after GEO score and a side-by-side diff, FAQ generator with FAQPage JSON-LD, Product/Organization/Article schema builder with validation, AI-crawler robots.txt rules and llms.txt (from a Site Audit CSV) | Live (AI parts need an account + `ANTHROPIC_API_KEY`; schema builder and AI access kit are free) |
+| **Guide** | Step-by-step playbook for site and store owners, a guided demo on a sample store, "How we measure", and (signed in) a hands-on tour of the real tools that points at each box and button | Live (the tour needs an account) |
+| **GEO Optimization** (Premium) | Fix GEO issues: **Quick optimize** (paste a link: its copy, schema facts and site load into every tab, optionally with the AI rewrite started), answer-first rewrite with before/after GEO score and a side-by-side diff, FAQ generator with FAQPage JSON-LD, Product/Organization/Article schema builder with validation, AI-crawler robots.txt rules and llms.txt (from a Site Audit CSV) | Live (AI parts need an account + `ANTHROPIC_API_KEY`; schema builder and AI access kit are free) |
 | **AI Visibility** | Ask Claude (with web search) the questions customers ask; track brand mentions, citations, share of voice vs competitors and the trend, weekly on a schedule | Live (needs a database + `ANTHROPIC_API_KEY`; sign-in optional) |
-| **Projects & History** | Save audits per site or client, chart scores over time, see what changed between runs | Live (needs sign-in) |
+| **Projects & History** | **Quick report** (paste a link: full SEO + GEO report saved to the site's project, created if needed), save audits per site or client, chart scores over time, see what changed between runs | Live (needs sign-in) |
 | **Team & access** | UW email accounts, invites, admin/member/client roles, password resets, AI budget, admin activity log | Live (needs sign-in) |
 
 Roadmap: [`PLAN.md`](PLAN.md) · Agent guide and development log: [`CLAUDE.md`](CLAUDE.md)
