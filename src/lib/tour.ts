@@ -23,15 +23,6 @@ export const TOUR_STEPS: TourStep[] = [
     body: "Paste one of your pages (a product or blog page works well) and click Get full report. It runs every SEO and GEO check and saves the report to a project for that site. Try it, then come back and press Next.",
   },
   {
-    path: "/analyzer", target: "analyzer-form", title: "Analyze any page",
-    body: "The Page Analyzer shows the same checks without saving. Paste a link here, add a target keyword if you have one, and click Analyze page. Fixes are listed in priority order.",
-  },
-  {
-    path: "/analyzer", target: "save-to-project", title: "Save it to track progress",
-    body: "Click Save to project and pick your project. Saving the same page again after you change it shows exactly what improved.",
-    waiting: "Run an analysis above first: the Save to project button appears with the report.",
-  },
-  {
     path: "/ai-rewrite", target: "ai-rewrite-panel", title: "Let AI suggest better copy",
     body: "Fill in the keyword, page title and description below, then click Suggest titles & metas. Each suggestion is scored and fact-checked; click Use this to put it in the field.",
   },
