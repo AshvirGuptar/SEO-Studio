@@ -80,7 +80,7 @@ export function SaveToProject({ payload, suggestedName }: { payload: SavePayload
 
   return (
     <div className="relative">
-      <button className="btn-ghost" onClick={() => setOpen(!open)} data-tour="save-to-project">Save to project</button>
+      <button className="btn-ghost" onClick={() => setOpen(!open)}>Save to project</button>
       {open && (
         <div className="absolute right-0 z-20 mt-2 w-72 space-y-3 rounded-xl border border-border bg-surface p-4 shadow-2xl">
           {!projects && !error && <p className="text-sm text-muted">Loading projects…</p>}

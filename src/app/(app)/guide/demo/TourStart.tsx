@@ -14,7 +14,7 @@ export function TourStart() {
       <div className="min-w-0">
         <h2 id="tour-start-title" className="text-lg font-medium">Try it on your own site</h2>
         <p className="mt-1 text-sm text-muted">
-          A hands-on tour of the real tools in {TOUR_STEPS.length} short steps (about 5 minutes). It points at each box and button and tells you
+          A hands-on tour of the real tools in {TOUR_STEPS.length} short steps (about 3 minutes). It points at each box and button and tells you
           what to do: where to paste your link, how to save a report to a project, and how to use the AI tools.
           {!user && " The tour uses your own projects, so it needs an account."}
         </p>
