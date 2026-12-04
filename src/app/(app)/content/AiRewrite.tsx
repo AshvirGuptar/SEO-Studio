@@ -39,7 +39,7 @@ export function AiRewrite({ aiEnabled, fields, current, onUseTitleMeta, onUseBod
   // Signed-out visitors (with accounts on) see the Premium prompt; read-only clients don't see AI at all.
   if (authEnabled && !user) {
     return (
-      <div className="card flex flex-wrap items-center justify-between gap-3 border-premium/30" data-tour="ai-rewrite-panel">
+      <div className="card flex flex-wrap items-center justify-between gap-3 border-premium/30">
         <div className="text-sm">
           <div className="flex items-center gap-1.5 font-medium text-premium"><Crown size={14} /> AI rewrite</div>
           <div className="text-muted">Suggested titles, metas and descriptions, each scored and fact-checked. Sign in with your UW email to use it.</div>
@@ -79,7 +79,7 @@ export function AiRewrite({ aiEnabled, fields, current, onUseTitleMeta, onUseBod
   }
 
   return (
-    <div className="card space-y-4 border-premium/30" data-tour="ai-rewrite-panel">
+    <div className="card space-y-4 border-premium/30">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 text-sm">
           <div className="flex items-center gap-1.5 font-medium text-premium"><Crown size={14} /> AI rewrite</div>

@@ -65,6 +65,8 @@ export function ContentClient({ aiEnabled = false, variant = "optimizer" }: { ai
         {hasInput && (
           <div className="flex justify-end"><StartOverButton onClick={startOver} /></div>
         )}
+        {/* On the AI Rewrite tab the tour lights up the AI panel and the boxes it reads from together. */}
+        <div className="space-y-4" data-tour={variant === "ai" ? "ai-rewrite-editor" : undefined}>
         {variant === "ai" && (
           <AiRewrite
             aiEnabled={aiEnabled}
@@ -96,6 +98,7 @@ export function ContentClient({ aiEnabled = false, variant = "optimizer" }: { ai
           <textarea className="input h-20" value={meta} onChange={(e) => setMeta(e.target.value)}
             placeholder="Shop the Aurora 12GB graphics card for smooth 1440p gaming. PCIe 4.0, quiet triple-fan cooling, 3-year warranty and fast shipping." />
         </Field>
+        </div>
 
         <Field label="URL" score={url ? summarize(sections.url).score : undefined}
           hint={kw || title ? <button type="button" className="min-h-8 rounded-lg px-2 text-accent hover:bg-surface-2" onClick={() => setUrl(`/${slugify(title || keyword)}`)}>Generate from {title ? "title" : "keyword"}</button> : undefined}>
