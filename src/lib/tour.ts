@@ -23,8 +23,8 @@ export const TOUR_STEPS: TourStep[] = [
     body: "Paste one of your pages (a product or blog page works well) and click Get full report. It runs every SEO and GEO check and saves the report to a project for that site. Try it, then come back and press Next.",
   },
   {
-    path: "/ai-rewrite", target: "ai-rewrite-panel", title: "Let AI suggest better copy",
-    body: "Fill in the keyword, page title and description below, then click Suggest titles & metas. Each suggestion is scored and fact-checked; click Use this to put it in the field.",
+    path: "/ai-rewrite", target: "ai-rewrite-editor", title: "Let AI suggest better copy",
+    body: "Type your keyword, page title and meta description into the lit-up boxes, then click Suggest titles & metas at the top. Each suggestion is scored and fact-checked; click Use this to apply it.",
   },
   {
     path: "/geo-optimization", target: "geo-quick-optimize", title: "Optimize for AI answers",
@@ -41,6 +41,8 @@ export const TOUR_STEPS: TourStep[] = [
 ];
 
 export const TOUR_STORAGE_KEY = "seo-studio:tour";
+/** Set while the card is hidden with Esc; the Resume bar clears it. */
+export const TOUR_PAUSED_KEY = "seo-studio:tour-paused";
 
 /** The step to show, or null when the tour isn't running (bad or missing values end it). */
 export function parseTourState(raw: string | null | undefined): number | null {
@@ -49,11 +51,18 @@ export function parseTourState(raw: string | null | undefined): number | null {
   return Number.isInteger(n) && n >= 0 && n < TOUR_STEPS.length ? n : null;
 }
 
-/** Where to place the tip card next to a highlighted box: below it if there's room, else above. */
+/**
+ * Where to place the tip card next to a highlighted box: below it if there's room, else above, else
+ * beside it (tall targets like a whole form), else the bottom-right corner so it covers as little as possible.
+ */
 export function placeTip(target: { top: number; bottom: number; left: number; width: number }, viewport: { width: number; height: number }, tip = { width: 360, height: 220 }) {
   const margin = 12;
-  const below = viewport.height - target.bottom >= tip.height + margin;
-  const top = below ? target.bottom + margin : Math.max(margin, target.top - tip.height - margin);
-  const left = Math.min(Math.max(margin, target.left + target.width / 2 - tip.width / 2), viewport.width - tip.width - margin);
-  return { top, left: Math.max(margin, left), side: below ? ("below" as const) : ("above" as const) };
+  const right = target.left + target.width;
+  const centered = Math.max(margin, Math.min(target.left + target.width / 2 - tip.width / 2, viewport.width - tip.width - margin));
+  const clampTop = (t: number) => Math.max(margin, Math.min(t, viewport.height - tip.height - margin));
+  if (viewport.height - target.bottom >= tip.height + margin) return { top: target.bottom + margin, left: centered, side: "below" as const };
+  if (target.top >= tip.height + margin * 2) return { top: target.top - tip.height - margin, left: centered, side: "above" as const };
+  if (viewport.width - right >= tip.width + margin * 2) return { top: clampTop(target.top), left: right + margin, side: "right" as const };
+  if (target.left >= tip.width + margin * 2) return { top: clampTop(target.top), left: target.left - tip.width - margin, side: "left" as const };
+  return { top: viewport.height - tip.height - margin, left: viewport.width - tip.width - margin, side: "corner" as const };
 }

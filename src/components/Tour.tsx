@@ -3,18 +3,31 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSession } from "./session";
-import { parseTourState, placeTip, TOUR_STEPS, TOUR_STORAGE_KEY } from "@/lib/tour";
+import { parseTourState, placeTip, TOUR_PAUSED_KEY, TOUR_STEPS, TOUR_STORAGE_KEY } from "@/lib/tour";
 
 const EVENT = "seo-studio:tour";
 
 function readStep(): number | null {
   try { return parseTourState(sessionStorage.getItem(TOUR_STORAGE_KEY)); } catch { return null; }
 }
+function readPaused(): boolean {
+  try { return sessionStorage.getItem(TOUR_PAUSED_KEY) === "1"; } catch { return false; }
+}
+/** Moving to a step (or ending) always un-pauses. */
 function writeStep(step: number | null) {
   try {
+    sessionStorage.removeItem(TOUR_PAUSED_KEY);
     if (step === null) sessionStorage.removeItem(TOUR_STORAGE_KEY);
     else sessionStorage.setItem(TOUR_STORAGE_KEY, String(step));
   } catch { /* private mode: the tour still runs for this page view */ }
+  window.dispatchEvent(new Event(EVENT));
+}
+/** Esc hides the card but keeps the tour: the Resume bar brings it back. */
+function setPausedFlag(paused: boolean) {
+  try {
+    if (paused) sessionStorage.setItem(TOUR_PAUSED_KEY, "1");
+    else sessionStorage.removeItem(TOUR_PAUSED_KEY);
+  } catch { /* ignore */ }
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -37,9 +50,12 @@ export function Tour() {
   const path = usePathname();
   const router = useRouter();
   const [step, setStep] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  // Minimized card (title + controls only), kept across steps: phones can't fit a full card and a form.
+  const [mini, setMini] = useState(false);
 
   useEffect(() => {
-    const sync = () => setStep(readStep());
+    const sync = () => { setStep(readStep()); setPaused(readPaused()); };
     sync();
     window.addEventListener(EVENT, sync);
     window.addEventListener("storage", sync);
@@ -53,10 +69,11 @@ export function Tour() {
     if (n !== null && TOUR_STEPS[n].path !== path) router.push(TOUR_STEPS[n].path);
   };
 
-  if (path !== s.path) {
+  if (paused || path !== s.path) {
+    const resume = () => { setPausedFlag(false); if (path !== s.path) router.push(s.path); };
     return (
       <div className="fixed bottom-4 right-4 z-50 flex items-center gap-1.5 rounded-2xl border border-border bg-surface/85 p-2 shadow-2xl backdrop-blur-sm">
-        <button className="btn whitespace-nowrap" onClick={() => router.push(s.path)} aria-label={`Resume tour, step ${step + 1} of ${TOUR_STEPS.length}`}>
+        <button className="btn whitespace-nowrap" onClick={resume} aria-label={`Resume tour, step ${step + 1} of ${TOUR_STEPS.length}`}>
           Resume tour · {step + 1}/{TOUR_STEPS.length}
         </button>
         <IconButton label="Restart tour" onClick={() => go(0)}><RestartIcon /></IconButton>
@@ -64,10 +81,10 @@ export function Tour() {
       </div>
     );
   }
-  return <Spotlight key={step} step={step} onGo={go} />;
+  return <Spotlight key={step} step={step} onGo={go} onPause={() => setPausedFlag(true)} mini={mini} onToggleMini={() => setMini((m) => !m)} />;
 }
 
-function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => void }) {
+function Spotlight({ step, onGo, onPause, mini, onToggleMini }: { step: number; onGo: (n: number | null) => void; onPause: () => void; mini: boolean; onToggleMini: () => void }) {
   const s = TOUR_STEPS[step];
   const last = step === TOUR_STEPS.length - 1;
   const [rect, setRect] = useState<DOMRect | null>(null);
@@ -86,8 +103,10 @@ function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => v
       if (el && r && !scrolled.current) {
         scrolled.current = true;
         // Phones: the tip is a bottom sheet, so bring the target up under the top bar where it stays visible.
-        if (window.innerWidth < 640) window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 76), behavior: "smooth" });
-        else el.scrollIntoView({ block: "center", behavior: "smooth" });
+        // Tall targets (a whole form) also start at the top, so their first box is in view.
+        if (window.innerWidth < 640 || r.height > window.innerHeight * 0.6) {
+          window.scrollTo({ top: Math.max(0, r.top + window.scrollY - (window.innerWidth < 640 ? 76 : 24)), behavior: "smooth" });
+        } else el.scrollIntoView({ block: "center", behavior: "smooth" });
       }
     };
     const onMove = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
@@ -100,18 +119,18 @@ function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => v
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
 
-  // Presenter shortcuts: ← back, → next, Esc end. Ignored while typing in a field.
+  // Presenter shortcuts: ← back, → next, Esc hide (Resume brings it back). Ignored while typing in a field.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (e.altKey || e.ctrlKey || e.metaKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
       if (e.key === "ArrowRight" && !last) { e.preventDefault(); onGo(step + 1); }
       else if (e.key === "ArrowLeft" && step > 0) { e.preventDefault(); onGo(step - 1); }
-      else if (e.key === "Escape") onGo(null);
+      else if (e.key === "Escape") onPause();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [step, last, onGo]);
+  }, [step, last, onGo, onPause]);
 
   const narrow = vp.width < 640;
   const tipStyle: React.CSSProperties = narrow || !rect
@@ -127,8 +146,18 @@ function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => v
       <div role="dialog" aria-labelledby="tour-title" aria-describedby="tour-body"
         className={`fixed z-50 rounded-2xl border border-accent/40 bg-surface/80 p-4 shadow-2xl backdrop-blur-[2px] transition-colors duration-150 hover:bg-surface has-[:focus-visible]:bg-surface ${narrow || !rect ? "sm:left-auto sm:right-4 sm:w-[380px]" : ""}`}
         style={tipStyle}>
-        <div className="text-xs font-medium text-accent">Step {step + 1} of {TOUR_STEPS.length}</div>
-        <h2 id="tour-title" ref={heading} tabIndex={-1} className="mt-1 font-medium outline-none">{s.title}</h2>
+        <div className="flex items-start gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-medium text-accent">Step {step + 1} of {TOUR_STEPS.length}</div>
+            <h2 id="tour-title" ref={heading} tabIndex={-1} className="mt-1 font-medium outline-none">{s.title}</h2>
+          </div>
+          <button onClick={onToggleMini} aria-expanded={!mini} aria-controls="tour-details"
+            aria-label={mini ? "Show tour instructions" : "Minimize tour card"} title={mini ? "Show instructions" : "Minimize"}
+            className="-mr-1 -mt-1 grid size-8 shrink-0 place-items-center rounded-lg text-subtle transition hover:bg-surface-2 hover:text-foreground">
+            <ChevronIcon dir={mini ? "up" : "down"} />
+          </button>
+        </div>
+        <div id="tour-details" hidden={mini}>
         <p id="tour-body" className="mt-1 text-sm text-muted">{rect || !s.waiting ? s.body : s.waiting}</p>
         {/* Step dots: jump to any step. */}
         <div className="mt-3 flex items-center gap-1" role="group" aria-label="Tour steps">
@@ -139,6 +168,7 @@ function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => v
             </button>
           ))}
         </div>
+        </div>
         {/* Fixed control row: every button keeps its place on every step (disabled when it doesn't apply). */}
         <div className="mt-3 flex items-center gap-1.5">
           <IconButton label="Restart tour" onClick={() => onGo(0)} disabled={step === 0}><RestartIcon /></IconButton>
@@ -148,8 +178,8 @@ function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => v
           <button className="btn min-h-9 gap-1 px-3 text-sm" onClick={() => onGo(last ? null : step + 1)} aria-keyshortcuts={last ? undefined : "ArrowRight"}>
             {last ? "Finish" : <>Next <ChevronIcon dir="right" /></>}
           </button>
-          <span className="ml-auto hidden text-[11px] text-subtle sm:inline" aria-hidden="true">← → Esc</span>
-          <IconButton label="End tour" onClick={() => onGo(null)} keys="Escape"><CloseIcon /></IconButton>
+          <span className="ml-auto hidden text-[11px] text-subtle sm:inline" aria-hidden="true" title="← back · → next · Esc hide">← → Esc</span>
+          <IconButton label="End tour" onClick={() => onGo(null)}><CloseIcon /></IconButton>
         </div>
       </div>
     </>
@@ -169,4 +199,5 @@ function IconButton({ label, onClick, disabled, keys, children }: { label: strin
 const svg = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 function RestartIcon() { return <svg {...svg}><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>; }
 function CloseIcon() { return <svg {...svg}><path d="M6 6l12 12M18 6 6 18" /></svg>; }
-function ChevronIcon({ dir }: { dir: "left" | "right" }) { return <svg {...svg} width={14} height={14}>{dir === "left" ? <path d="m15 18-6-6 6-6" /> : <path d="m9 18 6-6-6-6" />}</svg>; }
+const CHEVRONS = { left: "m15 18-6-6 6-6", right: "m9 18 6-6-6-6", up: "m18 15-6-6-6 6", down: "m6 9 6 6 6-6" } as const;
+function ChevronIcon({ dir }: { dir: keyof typeof CHEVRONS }) { return <svg {...svg} width={14} height={14}><path d={CHEVRONS[dir]} /></svg>; }
