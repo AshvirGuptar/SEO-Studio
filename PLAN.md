@@ -36,20 +36,22 @@ The work didn't land in the planned order, so this is the honest picture at the 
 | --- | --- | --- |
 | Sign-in (UW email accounts), Team & access, password resets | Week 2 | **Done**, live |
 | Free vs Premium tools (AI tools need an account) | not planned | **Done**, live (added to protect the API budget) |
-| AI Visibility tracker | Week 4 | **Built early (Nov 13–18)**, live; first real run on a brand still to do |
+| AI Visibility tracker | Week 4 | **Built early (Nov 13–18)**, live; real runs done on the live site (Dec 4, admin account "Ashvir UW") |
 | Claude API foundation (SDK, key, cost caps, usage log, refusal/timeout handling, streaming, caching, budget alerts) | Week 2 | **Done** (Nov 25) |
 | Projects & History | Week 2 | **Done**: built, paginated, checked in a browser with 30 saved audits |
 | Evaluation set | Week 2 | **Done** (Nov 25): 30 cases + free baseline; the first real run needs a teammate's OK (spends credits) |
 | Client role, abuse controls on tool APIs, tool registry | Week 2 | **Done** (Nov 25) |
-| AI rewrite (Content Optimizer) | Week 3 | **Done** (Nov 25), tested against a fake Claude server; first real use on the live site still to do |
-| GEO Optimization | Week 3 | **Done** (Nov 25): rewrite, FAQ, schema builder, AI access kit; tested against a fake Claude server, first real use on the live site still to do |
+| AI rewrite (Content Optimizer) | Week 3 | **Done** (Nov 25); tested with real credits on the live site (Dec 4, admin account "Ashvir UW") |
+| GEO Optimization | Week 3 | **Done** (Nov 25): rewrite, FAQ, schema builder, AI access kit; tested with real credits on the live site (Dec 4, admin account "Ashvir UW") |
 | Card-based dashboard, guided demo | Week 4 | **Done** (Dec 3): project workspace on the home page, guided demo, "How we measure"; device sweep passed |
 | Client pilot + case study | Week 4 | Not started: needs real pilot users (the client role is ready for them) |
 
 **What this changes:** every planned tool is built and live, so what's left is mostly done by people,
-not code: first real runs of the AI features on the live site (AI Visibility, AI Rewrite, GEO
-Optimization), the first real evaluation run (needs a teammate's OK to spend about $1–3), a pilot
-with real users, and show prep. A demo video is no longer needed.
+not code: the first real evaluation run (needs a teammate's OK to spend about $1–3), a pilot with real
+users, and show prep. A demo video is no longer needed. **Real-credit testing of the AI features on the
+live site (AI Visibility, AI Rewrite, GEO Optimization) is done** (Dec 4, on the admin account
+"Ashvir UW"); don't repeat it just to check, it spends the shared budget. One more pass of the tour on
+the live site after the latest tour PR is the only re-check worth doing before the show.
 
 ---
 
@@ -165,14 +167,15 @@ human accepts it.
 
 **Carried over from Week 2 (do these first)**
 - [x] **Evaluation set v1** (see Week 2).
-- [ ] **AI Visibility first real run:** one run on a real brand on the live site (about $0.30–$0.50
+- [x] **AI Visibility first real run:** one run on a real brand on the live site (about $0.30–$0.50
       for 5 questions, within the $2/day cap) to confirm the real API matches our local tests.
+      Done Dec 4 on the admin account "Ashvir UW".
 - [x] **Projects & History check** and pagination for long histories.
 - [x] **Client role** (read-only, own projects only), before the Week 4 pilot.
 
 **Deliverables**
-- [x] **GEO Optimization tool** (the locked tab becomes live, 2026-11-25; AI parts tested against a fake
-      Claude server, first real run on the live site still to do):
+- [x] **GEO Optimization tool** (the locked tab becomes live, 2026-11-25; AI parts tested with real
+      credits on the live site Dec 4, admin account "Ashvir UW"):
   - [x] **Answer-first rewrite:** adds a summary lead, question headings and short direct answers.
         It shows the GEO score before and after, with a side-by-side diff to accept or reject.
   - [x] **FAQ generator:** writes questions and answers from the page's own content and outputs
