@@ -252,7 +252,7 @@ brand, and reorganize the UI around a client's work. The app should be demo-read
   - [x] A "How we measure" page explaining each check and the guidance behind it, so users can see
         *why* a fix should help. `/guide/how-we-measure`, generated from `src/lib/seo/methodology.ts`
         (a test keeps it in sync with the engine's check ids and weights).
-  - [x] A hands-on tour for signed-in users ("Start the tour" at the top of `/guide/demo`, Dec 3; trimmed to 6 steps Dec 4): steps
+  - [x] A hands-on tour for signed-in users ("Start the tour" at the top of `/guide/demo`, Dec 3; trimmed to 6 steps Dec 4, AI Visibility split into set up + run so 7): steps
         across the real tools that highlight each box and say what to do (paste your link, save a report,
         AI rewrite, Quick optimize, AI Visibility). Plus **Quick optimize** on GEO Optimization and
         **Quick report** on Projects & History: paste a link, get the full result.

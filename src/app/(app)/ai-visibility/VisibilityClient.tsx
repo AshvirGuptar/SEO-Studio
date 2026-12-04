@@ -231,7 +231,7 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
         <>
           {!readOnly && (<>
           {/* ---------- run ---------- */}
-          <section className="card flex flex-wrap items-center justify-between gap-4">
+          <section className="card flex flex-wrap items-center justify-between gap-4" data-tour={saved ? "visibility-run" : undefined}>
             <div className="text-sm">
               <div className="font-medium">Run {parsed.prompts.length} prompt{parsed.prompts.length === 1 ? "" : "s"} with Claude + web search</div>
               <div className="mt-1 text-muted">
@@ -316,7 +316,8 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
 
           {/* ---------- results ---------- */}
           {shown ? (
-            <>
+            // Second half of the tour's "Run now" step: the results light up with the run bar.
+            <div className="space-y-6" data-tour="visibility-run">
               <VisibilityReport run={shown} runs={runs} onExport={() => exportRunCsv(shown)} />
               <section className="card overflow-x-auto p-0">
                 <h2 className="p-4 font-medium">Answers by question</h2>
@@ -324,7 +325,7 @@ export function VisibilityClient({ projects, initialProjectId, aiEnabled, model,
                   {shown.results.map((r) => <PromptRow key={r.id} r={r} />)}
                 </ul>
               </section>
-            </>
+            </div>
           ) : (
             <div className="card text-sm text-muted">{readOnly ? "No results yet." : <>No runs yet. Save your setup, then click <b className="text-foreground">Run now</b>.</>}</div>
           )}

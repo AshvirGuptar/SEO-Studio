@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseTourState, placeTip, TOUR_STEPS } from "./tour";
+import { nextPageName, parseTourState, placeTip, TOUR_STEPS } from "./tour";
 import { isPublicToolPath, isPremiumToolPath } from "./auth/enabled";
 
 function sources(dir: string): string[] {
@@ -19,6 +19,15 @@ describe("tour", () => {
   });
   it("only visits pages that exist for signed-in users", () => {
     for (const s of TOUR_STEPS) expect(isPublicToolPath(s.path) || isPremiumToolPath(s.path) || s.path === "/projects", s.path).toBe(true);
+  });
+  it("says when Next opens another page, and never on the same page", () => {
+    const setup = TOUR_STEPS.findIndex((s) => s.target === "visibility-setup");
+    expect(TOUR_STEPS[setup + 1].target).toBe("visibility-run");
+    expect(nextPageName(setup)).toBeNull(); // setup → run stays on AI Visibility
+    expect(nextPageName(setup + 1)).toBe("Projects & History");
+    expect(nextPageName(0)).toBe("Projects & History");
+    expect(nextPageName(TOUR_STEPS.length - 1)).toBeNull();
+    for (let i = 0; i < TOUR_STEPS.length - 1; i++) if (nextPageName(i)) expect(nextPageName(i)).not.toMatch(/^\//); // a name, not a path
   });
   it("reads step state safely", () => {
     expect(parseTourState("2")).toBe(2);
