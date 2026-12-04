@@ -24,7 +24,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     path: "/ai-rewrite", target: "ai-rewrite-editor", title: "Let AI suggest better copy",
-    body: "Type your keyword, page title and meta description into the lit-up boxes, then click Suggest titles & metas at the top. Each suggestion is scored and fact-checked; click Use this to apply it.",
+    body: "Fill in the lit-up boxes: keyword, page title, meta description and the page's body text. Then click Suggest titles & metas, or Rewrite description for the body. Each suggestion is scored and fact-checked; click Use this to apply it.",
   },
   {
     path: "/geo-optimization", target: "geo-quick-optimize", title: "Optimize for AI answers",
