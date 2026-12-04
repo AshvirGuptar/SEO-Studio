@@ -10,6 +10,8 @@ export interface TourStep {
   body: string;
   /** Shown when the target isn't on screen yet (e.g. before a report has run). */
   waiting?: string;
+  /** "corner": keep the card in the bottom-right corner (for steps whose results fill the page). */
+  placement?: "corner";
 }
 
 export const TOUR_STEPS: TourStep[] = [
@@ -24,21 +26,40 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     path: "/ai-rewrite", target: "ai-rewrite-editor", title: "Let AI suggest better copy",
-    body: "Type your keyword, page title and meta description into the lit-up boxes, then click Suggest titles & metas at the top. Each suggestion is scored and fact-checked; click Use this to apply it.",
+    body: "Fill in the lit-up boxes: keyword, page title, meta description and the page's body text. Then click Suggest titles & metas, or Rewrite description for the body. Each suggestion is scored and fact-checked; click Use this to apply it.",
   },
   {
     path: "/geo-optimization", target: "geo-quick-optimize", title: "Optimize for AI answers",
     body: "Paste the same link and click Quick optimize. The page's copy loads into the editor with its GEO score, and the FAQ, Schema and AI access tabs are filled in for you.",
   },
   {
-    path: "/ai-visibility", target: "visibility-setup", title: "See what AI assistants say about you",
-    body: "Add the questions your customers ask and your competitors, click Save setup, then Run now to see whether AI assistants mention and cite your brand.",
+    path: "/ai-visibility", target: "visibility-setup", title: "Set up AI Visibility",
+    body: "Add 2–3 questions your customers ask, your brand and a couple of competitors (or click Load example), then click Save setup. The next step runs it on this page.",
+  },
+  {
+    path: "/ai-visibility", target: "visibility-run", title: "See what AI assistants say about you",
+    body: "Click Run now. Claude answers each question with a web search, a few seconds each, and your score, share of voice and the sites it cites fill in below. Press Next when you've had a look.",
+    waiting: "Save your setup first: the Run now bar appears here once it's saved.",
+    placement: "corner",
   },
   {
     path: "/projects", target: "projects-list", title: "Everything is saved here",
     body: "Open a project to see its score history and what changed between audits. That's the whole cycle: audit, fix, re-check. You're all set!",
   },
 ];
+
+/** Page names, so the card can say when Next opens a different page. */
+const PAGE_NAMES: Record<string, string> = {
+  "/": "Home", "/projects": "Projects & History", "/ai-rewrite": "AI Rewrite",
+  "/geo-optimization": "GEO Optimization", "/ai-visibility": "AI Visibility",
+};
+
+/** The page the next step opens, or null when it stays on this page (or this is the last step). */
+export function nextPageName(step: number): string | null {
+  const here = TOUR_STEPS[step], next = TOUR_STEPS[step + 1];
+  if (!here || !next || next.path === here.path) return null;
+  return PAGE_NAMES[next.path] ?? next.path;
+}
 
 export const TOUR_STORAGE_KEY = "seo-studio:tour";
 /** Set while the card is hidden with Esc; the Resume bar clears it. */
