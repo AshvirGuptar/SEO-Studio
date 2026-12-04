@@ -55,11 +55,12 @@ export function Tour() {
 
   if (path !== s.path) {
     return (
-      <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-2xl border border-border bg-surface p-2 shadow-2xl">
+      <div className="fixed bottom-4 right-4 z-50 flex items-center gap-1.5 rounded-2xl border border-border bg-surface/85 p-2 shadow-2xl backdrop-blur-sm">
         <button className="btn whitespace-nowrap" onClick={() => router.push(s.path)} aria-label={`Resume tour, step ${step + 1} of ${TOUR_STEPS.length}`}>
           Resume tour · {step + 1}/{TOUR_STEPS.length}
         </button>
-        <button className="btn-ghost whitespace-nowrap" onClick={() => go(null)}>End tour</button>
+        <IconButton label="Restart tour" onClick={() => go(0)}><RestartIcon /></IconButton>
+        <IconButton label="End tour" onClick={() => go(null)}><CloseIcon /></IconButton>
       </div>
     );
   }
@@ -99,10 +100,23 @@ function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => v
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
 
+  // Presenter shortcuts: ← back, → next, Esc end. Ignored while typing in a field.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.altKey || e.ctrlKey || e.metaKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+      if (e.key === "ArrowRight" && !last) { e.preventDefault(); onGo(step + 1); }
+      else if (e.key === "ArrowLeft" && step > 0) { e.preventDefault(); onGo(step - 1); }
+      else if (e.key === "Escape") onGo(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [step, last, onGo]);
+
   const narrow = vp.width < 640;
   const tipStyle: React.CSSProperties = narrow || !rect
     ? { left: 12, right: 12, bottom: 12 }
-    : (() => { const p = placeTip(rect, vp); return { top: p.top, left: p.left, width: 360 }; })();
+    : (() => { const p = placeTip(rect, vp, { width: 360, height: 280 }); return { top: p.top, left: p.left, width: 360 }; })();
 
   return (
     <>
@@ -111,20 +125,48 @@ function Spotlight({ step, onGo }: { step: number; onGo: (n: number | null) => v
           style={{ top: rect.top - 6, left: rect.left - 6, width: rect.width + 12, height: rect.height + 12, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.55)" }} />
       )}
       <div role="dialog" aria-labelledby="tour-title" aria-describedby="tour-body"
-        className={`fixed z-50 rounded-2xl border border-accent/40 bg-surface p-4 shadow-2xl ${narrow || !rect ? "sm:left-auto sm:right-4 sm:w-[380px]" : ""}`}
+        className={`fixed z-50 rounded-2xl border border-accent/40 bg-surface/80 p-4 shadow-2xl backdrop-blur-[2px] transition-colors duration-150 hover:bg-surface has-[:focus-visible]:bg-surface ${narrow || !rect ? "sm:left-auto sm:right-4 sm:w-[380px]" : ""}`}
         style={tipStyle}>
         <div className="text-xs font-medium text-accent">Step {step + 1} of {TOUR_STEPS.length}</div>
         <h2 id="tour-title" ref={heading} tabIndex={-1} className="mt-1 font-medium outline-none">{s.title}</h2>
         <p id="tour-body" className="mt-1 text-sm text-muted">{rect || !s.waiting ? s.body : s.waiting}</p>
-        <div className="mt-3 h-1 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
-          <div className="h-full rounded-full bg-accent" style={{ width: `${((step + 1) / TOUR_STEPS.length) * 100}%` }} />
+        {/* Step dots: jump to any step. */}
+        <div className="mt-3 flex items-center gap-1" role="group" aria-label="Tour steps">
+          {TOUR_STEPS.map((t, i) => (
+            <button key={i} onClick={() => onGo(i)} aria-label={`Go to step ${i + 1}: ${t.title}`} aria-current={i === step ? "step" : undefined}
+              title={`${i + 1}. ${t.title}`} className="group grid h-6 flex-1 place-items-center">
+              <span className={`h-1.5 w-full rounded-full transition-colors ${i === step ? "bg-accent" : i < step ? "bg-accent/45 group-hover:bg-accent/70" : "bg-surface-2 group-hover:bg-border"}`} />
+            </button>
+          ))}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button className="btn" onClick={() => onGo(last ? null : step + 1)}>{last ? "Finish" : "Next"}</button>
-          {step > 0 && <button className="btn-ghost" onClick={() => onGo(step - 1)}>Back</button>}
-          <button className="ml-auto min-h-8 rounded-lg px-2 text-xs text-subtle hover:text-foreground" onClick={() => onGo(null)}>End tour</button>
+        {/* Fixed control row: every button keeps its place on every step (disabled when it doesn't apply). */}
+        <div className="mt-3 flex items-center gap-1.5">
+          <IconButton label="Restart tour" onClick={() => onGo(0)} disabled={step === 0}><RestartIcon /></IconButton>
+          <button className={CONTROL} onClick={() => onGo(step - 1)} disabled={step === 0} aria-keyshortcuts="ArrowLeft">
+            <ChevronIcon dir="left" /> Back
+          </button>
+          <button className="btn min-h-9 gap-1 px-3 text-sm" onClick={() => onGo(last ? null : step + 1)} aria-keyshortcuts={last ? undefined : "ArrowRight"}>
+            {last ? "Finish" : <>Next <ChevronIcon dir="right" /></>}
+          </button>
+          <span className="ml-auto hidden text-[11px] text-subtle sm:inline" aria-hidden="true">← → Esc</span>
+          <IconButton label="End tour" onClick={() => onGo(null)} keys="Escape"><CloseIcon /></IconButton>
         </div>
       </div>
     </>
   );
 }
+
+const CONTROL = "inline-flex min-h-9 items-center gap-1 rounded-xl border border-border/70 bg-surface-2/50 px-3 text-sm text-muted transition hover:bg-surface-2 hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
+
+function IconButton({ label, onClick, disabled, keys, children }: { label: string; onClick: () => void; disabled?: boolean; keys?: string; children: React.ReactNode }) {
+  return (
+    <button className={`${CONTROL} w-9 justify-center px-0`} onClick={onClick} disabled={disabled} aria-label={label} title={label} aria-keyshortcuts={keys}>
+      {children}
+    </button>
+  );
+}
+
+const svg = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+function RestartIcon() { return <svg {...svg}><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>; }
+function CloseIcon() { return <svg {...svg}><path d="M6 6l12 12M18 6 6 18" /></svg>; }
+function ChevronIcon({ dir }: { dir: "left" | "right" }) { return <svg {...svg} width={14} height={14}>{dir === "left" ? <path d="m15 18-6-6 6-6" /> : <path d="m9 18 6-6-6-6" />}</svg>; }
