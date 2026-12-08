@@ -60,7 +60,8 @@ export function Tour() {
     return () => { window.removeEventListener(EVENT, sync); window.removeEventListener("storage", sync); };
   }, []);
 
-  if (!user || step === null) return null;
+  // Read-only clients can't use most steps (Quick report, AI tools), so the tour never shows for them.
+  if (!user || user.role === "client" || step === null) return null;
   const s = TOUR_STEPS[step];
   const go = (n: number | null) => {
     writeStep(n);
@@ -105,8 +106,9 @@ function Spotlight({ step, onGo, onPause }: { step: number; onGo: (n: number | n
         Math.max(...rects.map((b) => b.right)) - Math.min(...rects.map((b) => b.left)),
         Math.max(...rects.map((b) => b.bottom)) - Math.min(...rects.map((b) => b.top)),
       ) : null;
-      setRect(r);
-      setVp({ width: window.innerWidth, height: window.innerHeight });
+      // Only re-render when something moved (this runs on every poll tick and scroll frame).
+      setRect((prev) => (prev && r && prev.x === r.x && prev.y === r.y && prev.width === r.width && prev.height === r.height) || (!prev && !r) ? prev : r);
+      setVp((prev) => (prev.width === window.innerWidth && prev.height === window.innerHeight ? prev : { width: window.innerWidth, height: window.innerHeight }));
       if (el && r && !scrolled.current) {
         scrolled.current = true;
         // Phones: the tip is a bottom sheet, so bring the target up under the top bar where it stays visible.
@@ -130,7 +132,10 @@ function Spotlight({ step, onGo, onPause }: { step: number; onGo: (n: number | n
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (e.altKey || e.ctrlKey || e.metaKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+      // Arrow keys belong to widgets like tab lists; Esc belongs to the phone menu while it's open.
+      if (e.key.startsWith("Arrow") && t?.closest?.('[role="tablist"],[role="listbox"],[role="menu"],[role="radiogroup"],[role="slider"]')) return;
+      if (e.key === "Escape" && document.getElementById("mobile-menu")) return;
       if (e.key === "ArrowRight" && !last) { e.preventDefault(); onGo(step + 1); }
       else if (e.key === "ArrowLeft" && step > 0) { e.preventDefault(); onGo(step - 1); }
       else if (e.key === "Escape") onPause();
@@ -140,9 +145,9 @@ function Spotlight({ step, onGo, onPause }: { step: number; onGo: (n: number | n
   }, [step, last, onGo, onPause]);
 
   const narrow = vp.width < 640;
-  const tipStyle: React.CSSProperties = narrow || !rect
+  const tipStyle: React.CSSProperties = narrow
     ? { left: 12, right: 12, bottom: 12 }
-    : s.placement === "corner"
+    : !rect || s.placement === "corner"
       ? { right: 16, bottom: 16, width: 360 }
       : (() => { const p = placeTip(rect, vp, { width: 360, height: 280 }); return { top: p.top, left: p.left, width: 360 }; })();
 
@@ -153,7 +158,7 @@ function Spotlight({ step, onGo, onPause }: { step: number; onGo: (n: number | n
           style={{ top: rect.top - 6, left: rect.left - 6, width: rect.width + 12, height: rect.height + 12, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.55)" }} />
       )}
       <div role="dialog" aria-labelledby="tour-title" aria-describedby="tour-body"
-        className={`fixed z-50 rounded-2xl border border-accent/40 bg-surface/80 p-4 shadow-2xl backdrop-blur-[2px] transition-colors duration-150 hover:bg-surface has-[:focus-visible]:bg-surface ${narrow || !rect ? "sm:left-auto sm:right-4 sm:w-[380px]" : ""}`}
+        className={`fixed z-50 rounded-2xl border border-accent/40 bg-surface/80 p-4 shadow-2xl backdrop-blur-[2px] transition-colors duration-150 hover:bg-surface has-[:focus-visible]:bg-surface`}
         style={tipStyle}>
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">

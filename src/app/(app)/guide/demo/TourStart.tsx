@@ -19,7 +19,9 @@ export function TourStart() {
           {!user && " The tour uses your own projects, so it needs an account."}
         </p>
       </div>
-      {user ? (
+      {user?.role === "client" ? (
+        <p className="shrink-0 text-sm text-muted">The tour uses editing tools, so it isn&apos;t available on read-only accounts.</p>
+      ) : user ? (
         <button className="btn shrink-0" onClick={start}>Start the tour</button>
       ) : (
         <Link href="/sign-in?next=/guide/demo" className="btn shrink-0">Sign in to start</Link>

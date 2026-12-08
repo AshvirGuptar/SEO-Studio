@@ -39,7 +39,7 @@ export function GeoOptimizationClient({ ai }: { ai: AiAccess }) {
   }
 
   function startOver() {
-    setKeyword(""); setDraft(""); setTouched(false); setTab("answer"); setImported(null); setResetKey((k) => k + 1);
+    setKeyword(""); setDraft(""); setTouched(false); setTab("answer"); setImported(null); setAutoRun(0); setResetKey((k) => k + 1);
   }
 
   function onImported(page: ImportedPage, runAi: boolean) {

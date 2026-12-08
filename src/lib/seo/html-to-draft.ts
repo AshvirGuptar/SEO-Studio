@@ -47,7 +47,9 @@ export function htmlToDraft(html: string, pageUrl = ""): PageDraft {
   $("[class],[id]").each((_, el) => {
     const e = el as Element;
     const tag = e.tagName?.toLowerCase();
-    if (tag === "main" || tag === "article" || tag === "body") return;
+    if (tag === "main" || tag === "article" || tag === "body" || tag === "html") return;
+    // A wrapper around the main content (e.g. class="layout has-sidebar") is not noise.
+    if ($(e).find("main, article").length) return;
     if (NOISE.test(`${e.attribs.class ?? ""} ${e.attribs.id ?? ""}`)) $(e).remove();
   });
   const root = $("main").first().length ? $("main").first() : $("article").first().length ? $("article").first() : $("body");
@@ -86,7 +88,10 @@ export function htmlToDraft(html: string, pageUrl = ""): PageDraft {
   walk(root.toArray().flatMap((r) => (r as Element).children ?? []));
 
   let draft = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-  if (draft.length > DRAFT_IMPORT.maxChars) draft = draft.slice(0, draft.lastIndexOf("\n\n", DRAFT_IMPORT.maxChars) || DRAFT_IMPORT.maxChars).trim();
+  if (draft.length > DRAFT_IMPORT.maxChars) {
+    const cut = draft.lastIndexOf("\n\n", DRAFT_IMPORT.maxChars);
+    draft = draft.slice(0, cut > 0 ? cut : DRAFT_IMPORT.maxChars).trim();
+  }
   const h1 = draft.match(/^# (.+)$/m)?.[1] ?? "";
   const keyword = (h1 || title.split(/\s[|–—-]\s/)[0] || "").slice(0, 100);
   return {

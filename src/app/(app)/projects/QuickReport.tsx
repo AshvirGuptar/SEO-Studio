@@ -57,6 +57,9 @@ export function QuickReport({ project }: { project?: ProjectOption }) {
       if (!saved.ok) throw new Error(saved.data.error ?? "Couldn't save the report.");
       setStep("Opening the report…");
       router.push(`/projects/${target.id}/audits/${saved.data.id}`);
+      // Hidden pages keep their state, so reset for when the person comes back to Projects.
+      setStep(null);
+      setUrl("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setStep(null);
