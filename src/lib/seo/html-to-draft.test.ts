@@ -49,4 +49,20 @@ describe("htmlToDraft", () => {
     expect(x.keyword).toBe("Coffee guide");
     expect(x.product).toBeNull();
   });
+
+  it("keeps the content when a wrapper's class or the <html> tag looks like noise", () => {
+    const body = "<main><h1>Trail shoe</h1><p>" + "Light, grippy and built for long rocky days on the trail. ".repeat(6) + "</p></main>";
+    expect(htmlToDraft(`<html><body><div class="layout has-sidebar">${body}</div></body></html>`).words).toBeGreaterThan(40);
+    expect(htmlToDraft(`<html class="menu-closed"><body>${body}</body></html>`).words).toBeGreaterThan(40);
+    // Real noise next to the content is still dropped.
+    const x = htmlToDraft(`<html><body><div class="layout">${body}<aside class="sidebar"><p>Related posts</p></aside></div></body></html>`);
+    expect(x.draft).not.toContain("Related posts");
+  });
+
+  it("caps very long drafts even without paragraph breaks", () => {
+    const items = Array.from({ length: 3000 }, (_, i) => `<li>Spec line number ${i} with some words</li>`).join("");
+    const x = htmlToDraft(`<html><body><main><ul>${items}</ul></main></body></html>`);
+    expect(x.draft.length).toBeLessThanOrEqual(30000);
+    expect(x.draft.length).toBeGreaterThan(20000);
+  });
 });

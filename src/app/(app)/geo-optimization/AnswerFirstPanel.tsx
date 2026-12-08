@@ -27,9 +27,12 @@ export function AnswerFirstPanel({ ai, keyword, setKeyword, draft, setDraft, aut
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [run, setRun] = useState<{ input: GeoAiInput; result: AnswerFirstResult; cost: number } | null>(null);
+  const [lastRun, setRun] = useState<{ input: GeoAiInput; result: AnswerFirstResult; cost: number } | null>(null);
   const [undo, setUndo] = useState<string | null>(null);
 
+  // A rewrite is only valid for the draft it was made from: once the draft changes (a new import, Start over
+  // or edits), it's dropped, so Accept can never paste one page's rewrite over another.
+  const run = lastRun && lastRun.input.draft === draft ? lastRun : null;
   const checks = useMemo(() => analyzeDraftGeo(draft), [draft]);
   const score = summarize(checks);
   const scored = useMemo(() => (run ? scoreAnswerFirst(run.input, run.result) : null), [run]);
@@ -50,10 +53,11 @@ export function AnswerFirstPanel({ ai, keyword, setKeyword, draft, setDraft, aut
     }
   }
 
-  // Quick optimize: run once per bump, after the new draft has rendered.
-  const lastAuto = useRef(0);
+  // Quick optimize: run once per bump, after the new draft has rendered. Starts from the current value so a
+  // remount (Start over) never replays an old request, and uses the same 40-word minimum as the button.
+  const lastAuto = useRef(autoRun);
   useEffect(() => {
-    if (autoRun > lastAuto.current && ai === "ready" && draft.trim()) {
+    if (autoRun > lastAuto.current && ai === "ready" && wordCount >= 40) {
       lastAuto.current = autoRun;
       void rewrite();
     }
