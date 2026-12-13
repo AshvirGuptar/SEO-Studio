@@ -21,16 +21,16 @@ row to the Development log at the bottom of `CLAUDE.md` at the end of every sess
 | Week 1 | Nov 4 – Nov 15 | 6 | Scaffold + rule-based tools (done, see below) | Nov 9 office hours |
 | Week 2 | Nov 16 – 22 | 7 | Accounts, data & the AI foundation (mostly done; carry-overs in Week 3) | Nov 16 office hours |
 | Week 3 | Nov 23 – 29 | 8 | Carry-overs from Week 2, then AI-powered tools: GEO Optimization + AI rewrite (done) | Nov 23 office hours |
-| **Week 4 (now)** | Nov 30 – Dec 6 | 9 | AI Visibility, client pilot, card-based dashboard, guided demo | Nov 30 office hours |
-| **Week 5** | Dec 7 – 13 | 10 | **Show & tell (Dec 7)**, launch v1.0, handoff, portfolio | Dec 7 final show |
+| Week 4 | Nov 30 – Dec 6 | 9 | AI Visibility, client pilot, card-based dashboard, guided demo (done except the pilot) | Nov 30 office hours |
+| **Week 5 (now)** | Dec 7 – 13 | 10 | **Show & tell (Dec 7)**, launch v1.0, handoff, portfolio | Dec 7 final show |
 
 Week 3 includes Thanksgiving (Thu Nov 26), so it's planned at about 60% capacity.
 
 ---
 
-## Progress at a glance (updated Dec 3)
+## Progress at a glance (updated Dec 13)
 
-The work didn't land in the planned order, so this is the honest picture at the start of Week 3:
+The work didn't land in the planned order, so this is the honest picture at the end of Week 5:
 
 | Area | Planned for | Status |
 | --- | --- | --- |
@@ -44,14 +44,16 @@ The work didn't land in the planned order, so this is the honest picture at the 
 | AI rewrite (Content Optimizer) | Week 3 | **Done** (Nov 25); tested with real credits on the live site (Dec 4, admin account "Ashvir UW") |
 | GEO Optimization | Week 3 | **Done** (Nov 25): rewrite, FAQ, schema builder, AI access kit; tested with real credits on the live site (Dec 4, admin account "Ashvir UW") |
 | Card-based dashboard, guided demo | Week 4 | **Done** (Dec 3): project workspace on the home page, guided demo, "How we measure"; device sweep passed |
-| Client pilot + case study | Week 4 | Not started: needs real pilot users (the client role is ready for them) |
+| Client pilot + case study | Week 4 | Not started: needs real pilot users (the client role is ready for them); moved to the post-course roadmap |
+| Handoff docs | Week 5 | **Done** (Dec 13): admin guide (`docs/admin-guide.md`), README refreshed, final Development log row with a retrospective |
+| v1.0 release | Week 5 | Final bug scan done (Dec 8); production smoke test passed (Dec 13, signed out); the `v1.0.0` tag still to do |
 
-**What this changes:** every planned tool is built and live, so what's left is mostly done by people,
-not code: the first real evaluation run (needs a teammate's OK to spend about $1–3), a pilot with real
-users, and show prep. A demo video is no longer needed. **Real-credit testing of the AI features on the
-live site (AI Visibility, AI Rewrite, GEO Optimization) is done** (Dec 4, on the admin account
-"Ashvir UW"); don't repeat it just to check, it spends the shared budget. One more pass of the tour on
-the live site after the latest tour PR is the only re-check worth doing before the show.
+**What this changes:** every planned tool is built and live, and the handoff docs are written. What's
+left: the `v1.0.0` tag (the production smoke test passed Dec 13), each teammate's portfolio card, and two items that
+need people and time and now sit on the post-course roadmap: the first real evaluation run (needs a
+teammate's OK to spend about $1–3) and a pilot with real users. **Real-credit testing of the AI
+features on the live site is done** (Dec 4, on the admin account "Ashvir UW"); don't repeat it just to
+check, it spends the shared budget.
 
 ---
 
@@ -288,11 +290,13 @@ documented v1.0.
       fixed an SSRF bypass through IPv6 address forms and DNS rebinding, an open redirect on sign-in,
       a missing rate limit on AI Visibility, and added security headers. Open: unverified UW sign-ups,
       see Risks.)
-- [ ] **Handoff docs:** README (setup, sign-in, adding a tool via the registry), an admin guide
+- [x] **Handoff docs:** README (setup, sign-in, adding a tool via the registry), an admin guide
       (invites, roles, AI budget), refreshed CLAUDE.md, and a final Development log row with a retrospective.
+      (Dec 13: [`docs/admin-guide.md`](docs/admin-guide.md), stale README lines fixed, retrospective row in CLAUDE.md.)
 - [ ] **Portfolio card + Canvas:** title, link (live site + repo), a short reflection; each
       teammate submits their own.
-- [ ] **Roadmap for after the course:** the backlog below, ranked by pilot feedback.
+- [x] **Roadmap for after the course:** the backlog below, ranked (Dec 13). There was no pilot, so
+      it's ranked by risk first, then by what the show and our own use suggested.
 
 **Done when:** v1.0 is live and tagged, the docs let a new teammate get set up without help, and the
 portfolio is submitted.
@@ -348,19 +352,27 @@ Each works on their own branch, merges through PRs with CI, and adds a Developme
 
 ---
 
-## Backlog: more tools after v1.0
+## Roadmap after the course (ranked)
 
-These plug into the Week 2 tool registry; ordering will follow pilot feedback.
+There was no pilot, so this is ranked by risk first, then by value to real users. New tools plug into
+the tool registry (`nav.ts`).
 
-- [ ] Email verification at sign-up (the app can already send email for password resets)
-- [ ] Google Search Console + GA4 integration (real clicks, impressions, rankings)
-- [ ] Core Web Vitals via the PageSpeed Insights API
-- [ ] Internal-link suggestions and competitor page comparison
-- [ ] Scheduled re-audits with emailed "what changed" summaries
-- [ ] Bulk AI rewrites from a product CSV, with brand voice settings per project
-- [ ] Semantic keyword clustering with embeddings
-- [ ] Rank tracking (needs a paid search-results data API)
-- [ ] Shopify / CMS catalog import; a Chrome extension to "analyze this page"
+1. [ ] **Email verification at sign-up.** Closes the only open security risk (anyone who types a UW
+       address gets in). The app already sends email for password resets.
+2. [ ] **First real evaluation run** (`EVAL_CONFIRM=1 npm run eval`, about $1–3, needs a teammate's
+       OK) and publish the results in `docs/eval/`. It's the proof that AI rewrites help without
+       inventing facts.
+3. [ ] **Client pilot and case study:** 2–3 friendly sites, baseline audits, re-audits after fixes,
+       an in-app feedback button, then an anonymized before/after write-up.
+4. [ ] **Google Search Console + GA4 integration** (real clicks, impressions, rankings), so results
+       aren't only on-page scores.
+5. [ ] **Scheduled re-audits** with emailed "what changed" summaries (reuses the cron and email setup).
+6. [ ] **Core Web Vitals** via the PageSpeed Insights API.
+7. [ ] **Bulk AI rewrites** from a product CSV, with brand voice settings per project.
+8. [ ] Internal-link suggestions and competitor page comparison.
+9. [ ] Semantic keyword clustering with embeddings.
+10. [ ] Rank tracking (needs a paid search-results data API).
+11. [ ] Shopify / CMS catalog import; a Chrome extension to "analyze this page".
 
 ---
 
