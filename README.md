@@ -4,7 +4,7 @@ An internal toolkit for **SEO** (ranking in search engines) and **GEO** (generat
 being found and cited by AI answer engines like ChatGPT search, Perplexity, Google AI Overviews and Claude).
 Built as a TCSS 490 Artifact 5 moonshot.
 
-**Live:** https://seo-studio-weld.vercel.app/ · **Admin guide:** [docs/admin-guide.md](docs/admin-guide.md)
+**Live:** https://seo-studio-weld.vercel.app/ · **Demo video (94 s):** [demo/seo-geo-studio-demo.mp4](demo/seo-geo-studio-demo.mp4) ([how it was made](demo/README.md)) · **Admin guide:** [docs/admin-guide.md](docs/admin-guide.md)
 
 ## Tools
 | Tool | What it does | Status |
