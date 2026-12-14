@@ -1,63 +1,63 @@
 1
-00:00:00,008 --> 00:00:06,424
+00:00:00,054 --> 00:00:06,665
 SEO & GEO Studio checks how well a page ranks on Google (SEO) and how likely AI assistants are to quote it (GEO).
 
 2
-00:00:06,424 --> 00:00:10,814
+00:00:06,665 --> 00:00:11,175
 Page Analyzer: paste a page's link and get an SEO score and a GEO score.
 
 3
-00:00:10,814 --> 00:00:14,536
+00:00:11,175 --> 00:00:14,909
 Every check says what failed and how to fix it, most important first.
 
 4
-00:00:14,536 --> 00:00:19,254
+00:00:14,909 --> 00:00:19,618
 The GEO tab checks what AI answer engines need: crawler access, answer-first copy, trust signals and schema.
 
 5
-00:00:19,254 --> 00:00:28,527
+00:00:19,618 --> 00:00:29,075
 Quick report: one link gives a full SEO + GEO report, saved to that site's project for tracking over time.
 
 6
-00:00:28,527 --> 00:00:35,282
+00:00:29,075 --> 00:00:35,853
 AI Rewrite (Premium): Claude suggests better titles and meta descriptions from the page's own facts.
 
 7
-00:00:35,282 --> 00:00:42,753
+00:00:35,853 --> 00:00:43,355
 Each suggestion is re-scored and fact-checked. Ones that add facts not on the page, like "free shipping", are flagged.
 
 8
-00:00:42,753 --> 00:00:46,803
+00:00:43,355 --> 00:00:47,426
 GEO Optimization: Quick optimize loads a page's copy, scores it, and fills in FAQ, schema and AI-crawler rules.
 
 9
-00:00:46,803 --> 00:00:54,182
+00:00:47,426 --> 00:00:54,851
 Claude rewrites it answer-first. The diff shows every change, the GEO score before and after, and a fact check.
 
 10
-00:00:54,182 --> 00:00:58,733
+00:00:54,851 --> 00:00:59,401
 Accepting it updates the draft and its GEO score. Nothing changes on your site until you copy it there.
 
 11
-00:00:58,733 --> 00:01:02,944
+00:00:59,401 --> 00:01:03,620
 The Schema tab builds structured data (Product, Organization, Article) and validates it before you copy it.
 
 12
-00:01:02,944 --> 00:01:07,751
+00:01:03,620 --> 00:01:08,456
 The guided demo shows the full cycle on a sample store: audit, fix, re-score.
 
 13
-00:01:07,751 --> 00:01:11,536
+00:01:08,456 --> 00:01:12,240
 Re-scoring shows exactly which checks changed after the fixes.
 
 14
-00:01:11,536 --> 00:01:17,877
+00:01:12,240 --> 00:01:18,633
 AI Visibility asks AI assistants your customers' questions and tracks whether they name and cite your brand.
 
 15
-00:01:17,877 --> 00:01:25,359
+00:01:18,633 --> 00:01:26,189
 A hands-on tour points at each box and button, so new users learn by doing it on their own site.
 
 16
-00:01:25,359 --> 00:01:31,364
+00:01:26,189 --> 00:01:32,196
 AI answers in this recording are pre-written samples, so no API credits were used. Thanks for watching!
