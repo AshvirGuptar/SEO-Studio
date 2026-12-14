@@ -4,7 +4,7 @@ An internal toolkit for **SEO** (ranking in search engines) and **GEO** (generat
 being found and cited by AI answer engines like ChatGPT search, Perplexity, Google AI Overviews and Claude).
 Built as a TCSS 490 Artifact 5 moonshot.
 
-**Live:** https://seo-studio-weld.vercel.app/
+**Live:** https://seo-studio-weld.vercel.app/ · **Admin guide:** [docs/admin-guide.md](docs/admin-guide.md)
 
 ## Tools
 | Tool | What it does | Status |
@@ -106,7 +106,8 @@ Optional: `SMTP_HOST` (default `smtp.gmail.com`), `SMTP_PORT` (default `465`), `
 rate limited (3 per 10 minutes per IP). Proton addresses on `@proton.me` can't send via SMTP.
 
 ## AI features (Claude API)
-AI Visibility (Claude with web search) and AI rewrite in the Content Optimizer use the Claude API. Set
+AI Visibility (Claude with web search), AI Rewrite and GEO Optimization's answer-first rewrite and FAQ
+generator use the Claude API. Set
 these in Vercel (Production) and redeploy:
 
 | Variable | Value |
@@ -127,6 +128,9 @@ The public tool APIs are rate limited per IP (Page Analyzer 20/min, Site Audit s
 300/min; AI rewrite 10/min per person), and request sizes are capped.
 
 ## Access model
+Day-to-day admin jobs (invites, clients, password resets, AI budget, weekly runs) are in the
+[admin guide](docs/admin-guide.md).
+
 - People create accounts with their UW email (see Sign-in setup); `ADMIN_EMAILS` → admin,
   `APPROVED_EMAILS` → member, invited emails → the invited role.
 - **Admins**: manage people, invites, roles and client projects; delete any project or audit; see the
@@ -145,8 +149,8 @@ Put their emails in `ADMIN_EMAILS` (comma-separated) to make them admins, e.g.
 
 ### Free vs. Premium tools
 The free analysis tools (Page Analyzer, Content/URL Optimizer, Site Audit, Keyword Clusters, Guide)
-work for anyone without an account. **Premium** tools use the Claude API (AI Visibility, and GEO
-Optimization when it ships); they show a gold crown and need an approved account. Signed-out visitors
+work for anyone without an account. **Premium** tools use the Claude API (AI Rewrite, GEO Optimization's AI
+parts and AI Visibility); they show a gold crown and need an approved account. Signed-out visitors
 who open one see "only for approved users" with **Sign in** / **Request access**; people waiting for
 approval can keep using the free tools. Projects and saved audits also need an account. The APIs
 behind premium tools and saved data always check for an approved user. To mark a new tool premium,
