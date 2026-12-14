@@ -47,10 +47,10 @@ The work didn't land in the planned order, so this is the honest picture at the 
 | Client pilot + case study | Week 4 | Not started: needs real pilot users (the client role is ready for them); moved to the post-course roadmap |
 | Handoff docs | Week 5 | **Done** (Dec 13): admin guide (`docs/admin-guide.md`), README refreshed, final Development log row with a retrospective |
 | Demo video (added assignment, due Dec 16) | Week 5 | **Done** (Dec 14): 94 s captioned MP4 made by a committed script (`demo/record.ts`: Playwright + ffmpeg), linked from the README |
-| v1.0 release | Week 5 | Final bug scan done (Dec 8); production smoke test passed (Dec 13, signed out); the `v1.0.0` tag still to do |
+| v1.0 release | Week 5 | Final bug scan done (Dec 8); production smoke test passed (Dec 13, signed out); **tagged `v1.0.0`** (Dec 14) with a GitHub Release |
 
 **What this changes:** every planned tool is built and live, and the handoff docs are written. What's
-left: the `v1.0.0` tag (the production smoke test passed Dec 13), each teammate's portfolio card, and two items that
+left: each teammate's portfolio card and Canvas submission (v1.0.0 is tagged and released, Dec 14), and two items that
 need people and time and now sit on the post-course roadmap: the first real evaluation run (needs a
 teammate's OK to spend about $1–3) and a pilot with real users. **Real-credit testing of the AI
 features on the live site is done** (Dec 4, on the admin account "Ashvir UW"); don't repeat it just to
@@ -286,11 +286,12 @@ documented v1.0.
 - [ ] **Dec 7 show & tell:** a live demo (the guided demo at `/guide/demo` works signed out and never
       calls the AI, so it's the safe fallback; plus a prepared account); what worked, what didn't, and
       what we learned building with AI agents.
-- [ ] **v1.0 release:** fixes from show feedback, a final security review (auth guards, rate
+- [x] **v1.0 release:** fixes from show feedback, a final security review (auth guards, rate
       limits, secrets), production smoke test, and a tagged release. (Pre-show review done Dec 3:
       fixed an SSRF bypass through IPv6 address forms and DNS rebinding, an open redirect on sign-in,
       a missing rate limit on AI Visibility, and added security headers. Open: unverified UW sign-ups,
-      see Risks.)
+      see Risks.) Tagged `v1.0.0` on Dec 14 at the PR #31 merge (`8dd1ae1`), with a GitHub Release:
+      https://github.com/AshvirGuptar/SEO-Studio/releases/tag/v1.0.0
 - [x] **Handoff docs:** README (setup, sign-in, adding a tool via the registry), an admin guide
       (invites, roles, AI budget), refreshed CLAUDE.md, and a final Development log row with a retrospective.
       (Dec 13: [`docs/admin-guide.md`](docs/admin-guide.md), stale README lines fixed, retrospective row in CLAUDE.md.)
