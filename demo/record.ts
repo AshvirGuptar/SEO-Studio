@@ -13,7 +13,7 @@
  */
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createHmac } from "node:crypto";
-import { mkdirSync, readFileSync, rmSync, writeFileSync, renameSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Locator, type Page } from "playwright";
 import { PGlite } from "@electric-sql/pglite";
@@ -26,6 +26,8 @@ const WORK = join(ROOT, ".data", "demo-video");
 const OUT = join(DEMO, "seo-geo-studio-demo.mp4");
 const SRT = join(DEMO, "seo-geo-studio-demo.srt");
 const POSTER = join(DEMO, "seo-geo-studio-demo.jpg");
+/** Copy served by the live site (GitHub won't play videos this size in its file viewer). */
+const PUBLIC_COPY = join(ROOT, "public", "videos", "seo-geo-studio-demo.mp4");
 /** Second of the video used as the README thumbnail (the Page Analyzer scores). */
 const POSTER_AT = 13;
 const PORT = 3200, AI_PORT = 4012, B = `http://localhost:${PORT}`;
@@ -315,6 +317,8 @@ function encode(webm: string) {
     throw new Error(`Video is ${seconds.toFixed(1)} s; it must be ${LIMITS.minSec}–${LIMITS.maxSec} s. Adjust the pauses in record.ts.`);
   }
   renameSync(tmp, OUT);
+  mkdirSync(join(ROOT, "public", "videos"), { recursive: true });
+  copyFileSync(OUT, PUBLIC_COPY);
   makePoster();
   console.log(`Wrote ${OUT} (${seconds.toFixed(1)} s), ${SRT} and ${POSTER}`);
 }
