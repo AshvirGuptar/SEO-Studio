@@ -4,7 +4,17 @@ An internal toolkit for **SEO** (ranking in search engines) and **GEO** (generat
 being found and cited by AI answer engines like ChatGPT search, Perplexity, Google AI Overviews and Claude).
 Built as a TCSS 490 Artifact 5 moonshot.
 
-**Live:** https://seo-studio-weld.vercel.app/ · **Demo video (94 s):** [demo/seo-geo-studio-demo.mp4](demo/seo-geo-studio-demo.mp4) ([how it was made](demo/README.md)) · **Admin guide:** [docs/admin-guide.md](docs/admin-guide.md)
+## ▶ Demo video (94 s)
+
+[![Demo video: SEO & GEO Studio walkthrough (click to play)](demo/seo-geo-studio-demo.jpg)](https://seo-studio-weld.vercel.app/videos/seo-geo-studio-demo.mp4)
+
+**[▶ Watch the demo video (94 s, captioned)](https://seo-studio-weld.vercel.app/videos/seo-geo-studio-demo.mp4)**: Page Analyzer, Quick report, AI Rewrite,
+GEO Optimization, the guided demo with AI Visibility, and the hands-on tour. It was made by a script,
+[`demo/record.ts`](demo/record.ts) (Playwright + ffmpeg); see [demo/README.md](demo/README.md) for how.
+The committed file is [`demo/seo-geo-studio-demo.mp4`](demo/seo-geo-studio-demo.mp4) (GitHub won't play videos this
+size in its file viewer, so the link above plays the same file from the live site).
+
+**Live:** https://seo-studio-weld.vercel.app/ · **Admin guide:** [docs/admin-guide.md](docs/admin-guide.md)
 
 ## Tools
 | Tool | What it does | Status |

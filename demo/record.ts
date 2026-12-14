@@ -3,6 +3,7 @@
  *
  *   npx tsx demo/record.ts             build the app, record, encode demo/seo-geo-studio-demo.mp4
  *   npx tsx demo/record.ts --no-build  reuse an existing .next build made with the same settings
+ *   npx tsx demo/record.ts --poster-only  just remake the README thumbnail from the existing video
  *
  * The app runs locally against a throwaway database (PGlite) with one signed-in demo account.
  * Live-page fetches are answered from demo/sample-page.html (a fictional store), and AI calls go to
@@ -12,7 +13,7 @@
  */
 import { spawn, execFileSync, type ChildProcess } from "node:child_process";
 import { createHmac } from "node:crypto";
-import { mkdirSync, readFileSync, rmSync, writeFileSync, renameSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Locator, type Page } from "playwright";
 import { PGlite } from "@electric-sql/pglite";
@@ -24,6 +25,11 @@ const DEMO = __dirname;
 const WORK = join(ROOT, ".data", "demo-video");
 const OUT = join(DEMO, "seo-geo-studio-demo.mp4");
 const SRT = join(DEMO, "seo-geo-studio-demo.srt");
+const POSTER = join(DEMO, "seo-geo-studio-demo.jpg");
+/** Copy served by the live site (GitHub won't play videos this size in its file viewer). */
+const PUBLIC_COPY = join(ROOT, "public", "videos", "seo-geo-studio-demo.mp4");
+/** Second of the video used as the README thumbnail (the Page Analyzer scores). */
+const POSTER_AT = 13;
 const PORT = 3200, AI_PORT = 4012, B = `http://localhost:${PORT}`;
 const SECRET = "demo-video-secret-0123456789abcdefghijklmnopqrstuvwxyz";
 const PAGE_URL = "https://northpeak.example/trail-runner-2";
@@ -311,10 +317,20 @@ function encode(webm: string) {
     throw new Error(`Video is ${seconds.toFixed(1)} s; it must be ${LIMITS.minSec}–${LIMITS.maxSec} s. Adjust the pauses in record.ts.`);
   }
   renameSync(tmp, OUT);
-  console.log(`Wrote ${OUT} (${seconds.toFixed(1)} s) and ${SRT}`);
+  mkdirSync(join(ROOT, "public", "videos"), { recursive: true });
+  copyFileSync(OUT, PUBLIC_COPY);
+  makePoster();
+  console.log(`Wrote ${OUT} (${seconds.toFixed(1)} s), ${SRT} and ${POSTER}`);
+}
+
+/** A still from the video for the README, so the link to the video is easy to spot. */
+function makePoster() {
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(POSTER_AT), "-i", OUT, "-frames:v", "1",
+    "-vf", "scale=960:-1", "-q:v", "4", POSTER], { stdio: "inherit" });
 }
 
 (async () => {
+  if (process.argv.includes("--poster-only")) return makePoster();
   await setUp(!process.argv.includes("--no-build"));
   const webm = await record();
   cleanup();
