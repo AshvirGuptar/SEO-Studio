@@ -152,11 +152,21 @@ const CURSOR = `
     addEventListener("mouseup", () => { d.style.transform = ""; }, true);
   });`;
 
+/** The app's logo (src/components/Logo.tsx): orange gradient tile with a rising trend arrow. */
+const LOGO = `<svg width="72" height="72" viewBox="0 0 32 32" aria-hidden="true">
+  <defs><linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff7a45"/><stop offset="0.55" stop-color="#f15a29"/><stop offset="1" stop-color="#c9441a"/>
+  </linearGradient></defs>
+  <rect width="32" height="32" rx="9" fill="url(#logo-g)"/>
+  <path d="M8 21.5l5-5 4 3.5 7-8" fill="none" stroke="#0b0b0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.5 12H24v4.5" fill="none" stroke="#0b0b0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
 function card(title: string, lines: string[]) {
   return `<!doctype html><html><body style="margin:0;height:100vh;display:grid;place-items:center;background:#0b0b0d;
     color:#fafafa;font-family:system-ui,-apple-system,Segoe UI,sans-serif">
     <div style="text-align:center;max-width:980px;padding:0 40px">
-      <div style="display:inline-block;width:64px;height:64px;border-radius:16px;background:#F15A29;margin-bottom:26px"></div>
+      <div style="margin-bottom:26px">${LOGO}</div>
       <h1 style="font-size:54px;margin:0 0 18px;letter-spacing:-1px">${title}</h1>
       ${lines.map((l, i) => `<p style="font-size:${i ? 22 : 28}px;margin:10px 0;color:${i ? "#a1a1aa" : "#e4e4e7"}">${l}</p>`).join("")}
     </div></body></html>`;

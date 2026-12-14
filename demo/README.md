@@ -1,6 +1,6 @@
 # Demo video
 
-**[▶ Watch the demo (94 s)](https://seo-studio-weld.vercel.app/videos/seo-geo-studio-demo.mp4)** (plays in the browser; the committed file is
+**[▶ Watch the demo (95 s)](https://seo-studio-weld.vercel.app/videos/seo-geo-studio-demo.mp4)** (plays in the browser; the committed file is
 [`seo-geo-studio-demo.mp4`](seo-geo-studio-demo.mp4), which GitHub's viewer won't play at this size) · captions are on screen, and also included as a
 subtitle (CC) track in the MP4 and as [`seo-geo-studio-demo.srt`](seo-geo-studio-demo.srt).
 
