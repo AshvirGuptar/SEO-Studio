@@ -20,6 +20,7 @@ drives a real browser through it with Playwright, draws the captions, and encode
 ```bash
 npx tsx demo/record.ts             # build the app, record, write demo/seo-geo-studio-demo.mp4 + .srt
 npx tsx demo/record.ts --no-build  # reuse an existing build made with the same settings
+npx tsx demo/record.ts --poster-only  # just remake the README thumbnail (seo-geo-studio-demo.jpg)
 ```
 
 Needs Node 22, ffmpeg and Playwright's Chromium. The script:
